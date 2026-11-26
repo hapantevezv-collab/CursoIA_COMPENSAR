@@ -1,0 +1,884 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA-LAB 3 · Del asistente al proceso</title><style>
+:root{--navy:#251d41;--blue:#405091;--gold:#ffda00;--ink:#293046;--muted:#667287;--paper:#f5f7fa;--line:#dce2e9;--teal:#087e75}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:#f0f2f7;color:var(--ink)}header{background:var(--navy);color:white;padding:18px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:6px solid var(--gold)}.logo{font-weight:900;letter-spacing:1px;font-size:21px}.logo span{display:block;font-weight:400;font-size:11px;opacity:.81;letter-spacing:0}.mark{font-weight:800;text-align:right;font-size:14px}.mark small{display:block;opacity:.8;font-weight:400}main{max-width:1220px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.top h1{margin:3px 0 6px;font-size:29px}.top p{margin:0;color:var(--muted)}.tag{font-size:12px;font-weight:700;border-radius:16px;background:#e3e9f4;color:var(--blue);padding:7px 12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0}nav button{border:1px solid #d7deeb;background:white;color:var(--ink);padding:14px 10px;border-radius:11px;text-align:left;cursor:pointer;font-weight:750;font-size:13px}nav button.active{background:var(--navy);color:white;border-color:var(--navy);box-shadow:inset 0 -4px var(--gold)}nav small{display:block;font-size:11px;font-weight:450;opacity:.8;margin-top:4px}.panel{display:none}.panel.active{display:block}.lab-header{padding:22px 25px;background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:14px}.lab-header h2{margin:0 0 6px;font-size:23px}.lab-header p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}.card h3{margin:0 0 12px;font-size:16px;color:var(--navy)}label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}select,input,textarea{width:100%;padding:11px 12px;border:1px solid #cdd6e2;background:white;border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink)}textarea{resize:vertical;min-height:130px;line-height:1.55}.btn{background:var(--navy);color:white;border:none;padding:11px 15px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer}.btn.secondary{background:#e9edf7;color:var(--navy)}.btn.yellow{background:var(--gold);color:var(--navy)}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.out{background:var(--paper);border:1px solid #e1e6ef;padding:13px;border-radius:9px;white-space:pre-wrap;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.65px;color:var(--muted);font-weight:800;margin-bottom:5px}.notice{padding:12px 14px;border-left:4px solid var(--gold);background:#fff9dc;border-radius:6px;font-size:12px;line-height:1.45;margin-top:13px}.result{margin-top:14px}.chip{display:inline-block;padding:5px 9px;border-radius:6px;background:#e8eef6;font-size:11px;font-weight:750;margin:3px}.chip.good{background:#e4f3f0;color:#06695f}.chip.warn{background:#fff0d9;color:#935a00}.small{font-size:12px;color:var(--muted);line-height:1.5}.kpi{display:flex;gap:9px;flex-wrap:wrap}.kpi>div{background:#f1f4f8;padding:10px 12px;border-radius:10px;min-width:105px}.kpi strong{font-size:20px;color:var(--navy);display:block}.kpi small{font-size:11px;color:var(--muted)}.docitem{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;background:#fbfcfe}.docitem strong{color:var(--blue);font-size:13px}.score{display:inline-block;float:right;font-size:12px;color:var(--teal);font-weight:700}.progress{height:6px;background:#e2e9f3;border-radius:9px;overflow:hidden;margin:5px 0}.progress>div{height:100%;background:var(--teal)}.step{border-left:4px solid var(--line);margin:8px 0;padding:10px 13px;background:#f6f8fb;border-radius:5px}.step.ok{border-color:#118476}.step.stop{border-color:#c48131}.step.off{opacity:.47}.step b{display:block;font-size:13px}.step p{font-size:12px;margin:5px 0 0}.check{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:13px}.check input{width:auto}footer{max-width:1220px;margin:18px auto 40px;padding:0 24px;color:var(--muted);font-size:12px}footer a{color:var(--blue)}.pill{font-size:11px;padding:5px 8px;background:#edf1f7;border-radius:20px}.double{grid-column:1/-1}@media(max-width:750px){nav{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:14px}header{padding:14px}.top h1{font-size:23px}}@media print{header{color:black;background:white}nav,.controls{display:none!important}.panel{display:block!important;page-break-before:always}.card{break-inside:avoid}}
+.l3-conecta{background:var(--navy);color:#fff;padding:.8rem;border-radius:6px;margin-bottom:1rem;font-size:.9rem}.l3-conecta strong{color:var(--gold)}.l3-objetivos{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.8rem;margin-bottom:1rem}.l3-objetivos h4{margin:0 0 .5rem}.l3-objetivos ul{margin:0;padding-left:1.2rem}.l3-glosario{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.8rem;margin-bottom:1rem}.l3-glosario summary{cursor:pointer;font-weight:700}.l3-glosario dl{margin:.5rem 0 0}.l3-glosario dt{font-weight:700;margin-top:.5rem}.l3-glosario dd{margin-left:1rem}.l5-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.l5-pill{padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-size:.9rem;transition:all .2s}.l5-pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}.l5-pill.aprobado{background:var(--teal);color:#fff;border-color:var(--teal)}.l5-pill.escalado{background:var(--gold);color:var(--navy);border-color:var(--gold)}.l5-pill.encurso{background:var(--blue);color:#fff;border-color:var(--blue)}.l5-pill.pendiente{background:var(--paper);color:var(--ink)}.l5-mark{background:var(--gold);padding:0 .2rem;border-radius:3px}.l5-cambiar{background:#dfe6f7;color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--blue);padding:0 .2rem;border-radius:3px;cursor:help}.l5-out{background:var(--paper);border:1px solid var(--line);padding:.8rem;border-radius:6px;white-space:pre-wrap;font-family:monospace;font-size:.9rem;margin:.5rem 0}.l5-criterio{display:flex;align-items:center;gap:.5rem;margin:.4rem 0}.l5-criterio input{margin-right:.5rem}.l5-bitacora{list-style:none;padding:0;margin:.5rem 0}.l5-bitacora li{padding:.3rem 0;border-bottom:1px dashed var(--line);font-size:.9rem}.l5-notice{background:var(--gold);color:var(--navy);padding:.8rem;border-radius:6px;margin:.5rem 0}.l5-fixed-notice{position:static;bottom:0;background:var(--navy);color:#fff;padding:.8rem;border-radius:6px;margin-top:1rem;text-align:center}.l5-eval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}.l5-eval-item{border:1px solid var(--line);border-radius:6px;padding:.8rem}.l5-eval-item h4{margin:0 0 .5rem}.l5-eval-item label{display:block;margin:.3rem 0}.l5-c6-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.l5-c6-grid .full{grid-column:1/-1}.l5-c6-grid label{display:block;margin-bottom:.3rem}.l5-c6-grid select,.l5-c6-grid input,.l5-c6-grid textarea{width:100%;padding:.4rem;border:1px solid var(--line);border-radius:4px;background:var(--paper)}.l5-c6-grid textarea{min-height:60px}.l5-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}.l5-actions .btn{flex:1;min-width:120px}.l5-resumen{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}.l5-resumen .chip{font-size:.9rem}.l5-hidden{display:none}#lab5 input[type=checkbox],#lab5 input[type=radio]{width:auto;flex:0 0 auto;margin:3px 0 0}.l5-criterio{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:13px}.l5-criterio label{margin:0;font-weight:500;text-align:left}.l5-eval-item label{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;font-weight:700;margin:8px 0;text-align:left}.l5-desc{flex-basis:100%;font-weight:400;color:var(--muted);font-size:11px;line-height:1.35;margin-left:20px}.l5-modo{display:flex;gap:.5rem;margin:1rem 0}.l5-modo button{padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer}.l5-modo button.active{background:var(--navy);color:#fff;border-color:var(--navy)}.l5-leyenda{font-size:.8rem;color:var(--muted);margin:.5rem 0}.l5-dataset-notice{border:2px solid var(--gold);background:var(--paper);padding:.8rem;border-radius:6px;margin:.5rem 0}</style></head><body><header><div class="logo">ECCO <span>EDUCACIÓN CONTINUADA Y CONSULTORÍA</span></div><div class="mark">IA-LAB 3 <small>UNIVERSIDAD SERGIO ARBOLEDA · GSS LATAM</small></div></header><main><div class="top"><div><h1>Del asistente al proyecto</h1><p>Unidad 3 · Prompt, contrato y looping · NLP, RAG y automatización · Ficha del proyecto para la Unidad 5</p></div><span class="tag">Modo autónomo · sin internet</span></div><nav id="tabs"><button class="active" data-target="lab1">01 · Ingeniería de instrucciones<small>Construir y comprobar</small></button><button data-target="lab2">02 · Extracción NLP<small>Expreso, inferido y ausente</small></button><button data-target="lab3">03 · Recuperación y RAG<small>Buscar y verificar fuentes</small></button><button data-target="lab4">04 · Flujo empresarial<small>Controlar la automatización</small></button><button data-target="lab5">05 · Mi proyecto<small>Contratos C1–C6 y loop</small></button></nav>
+<section class="panel active" id="lab1"><div class="l3-conecta">Conecta con la presentación · <strong>diapositivas D12–D19</strong> · Contrato <strong>C1</strong></div><div class="l3-objetivos"><h4>Objetivos de aprendizaje</h4><ul><li>Al terminar, el equipo podrá redactar un prompt estructurado como contrato para caracterizar un proceso de negocio.</li><li>Al terminar, el equipo podrá verificar que la salida del LLM cumpla los criterios de aceptación definidos.</li><li>Al terminar, el equipo podrá comparar la línea base declarada con los datos reales del proceso.</li></ul></div><details class="l3-glosario" open><summary>Glosario del bloque</summary><dl><dt>Prompt como contrato</dt><dd>Instrucción estructurada con cláusulas de rol, tarea, entradas, formato, criterios, restricciones y parada que guía al LLM.</dd><dt>Loop o looping</dt><dd>Ciclo iterativo Contrato → Ejecutar → Verificar → Corregir → Registrar, con máximo 3 iteraciones y luego escalamiento humano.</dd><dt>Carga operativa</dt><dd>Volumen de trabajo multiplicado por el tiempo unitario; por ejemplo, 1.500 solicitudes × 12 minutos = 300 horas al mes.</dd><dt>Línea base</dt><dd>Medición inicial del desempeño de un proceso antes de implementar mejoras, expresada en volumen y tiempo.</dd><dt>Fuera de alcance</dt><dd>Aspectos del proceso que deliberadamente no se abordarán en el proyecto para mantener el foco.</dd><dt>Criterio de aceptación</dt><dd>Condición verificable que debe cumplir la salida del LLM para considerarse válida y aprobada por el equipo.</dd></dl></details><div class="lab-header"><h2>Laboratorio 1 · Ingeniería de instrucciones</h2><p>Objetivo: construir una instrucción para una tarea empresarial y evaluar su verificabilidad. 10 minutos.</p></div><div class="grid"><div class="card"><h3>Construcción del prompt</h3><label>Tarea</label><select id="pTask"><option value="Extraer campos de una solicitud empresarial">Extraer información de una solicitud</option><option value="Redactar un resumen ejecutivo de la solicitud">Resumir una solicitud</option><option value="Proponer un borrador de respuesta para revisión humana">Preparar un borrador de respuesta</option></select><label>Contexto y evidencia</label><select id="pContext"><option value="">Sin contexto adicional</option><option value="Trabajas con solicitudes ficticias de atención empresarial. Usa exclusivamente el texto adjunto.">Contexto organizacional + límite de evidencia</option></select><label>Formato de respuesta</label><select id="pFormat"><option value="">Libre</option><option value="Devuelve una tabla con campos: intención, radicado, periodo, acción solicitada.">Tabla estructurada</option><option value="Devuelve JSON con claves intencion, radicado, periodo, accion_solicitada.">JSON estructurado</option></select><label>Criterio de validación</label><select id="pGuard"><option value="">Sin criterio adicional</option><option value="No inventes hechos. Para valores no presentes escribe 'no informado'. Separa evidencia textual de interpretación.">Faltantes, evidencia y no invención</option></select><label>Texto de entrada</label><textarea id="pInput">Me registraron dos veces un cargo en la factura de octubre. Ya radiqué el caso 4582 y solicito que revisen el cobro.</textarea><div class="controls"><button class="btn" id="makePrompt">Construir instrucción</button><button class="btn secondary" id="resetPrompt">Reiniciar</button></div></div><div class="card"><h3>Resultado pedagógico</h3><div class="eyebrow">Prompt construido en el navegador</div><div class="out" id="promptOut">Selecciona los componentes y pulsa «Construir instrucción».</div><div class="result"><div class="eyebrow">Comprobaciones de cobertura (reglas locales)</div><div id="pChecks" class="small">Sin ejecutar</div></div><div class="notice">Este módulo NO envía instrucciones a ningún LLM. Construye una instrucción real en JavaScript y aplica comprobaciones deterministas de su especificación; no mide la calidad de una respuesta generada.</div><div class="controls"><button id="copyPrompt" class="btn yellow">Copiar prompt para usarlo en un LLM comercial</button></div></div></div></section>
+<section class="panel" id="lab2"><div class="l3-conecta">Conecta con la presentación · <strong>diapositivas D20–D23</strong> · Contrato <strong>C2</strong></div><div class="l3-objetivos"><h4>Objetivos de aprendizaje</h4><ul><li>Al terminar, el equipo podrá identificar los datos necesarios para el proceso y clasificarlos según su tipo y sensibilidad.</li><li>Al terminar, el equipo podrá verificar la calidad de los datos disponibles para el proyecto.</li><li>Al terminar, el equipo podrá decidir qué datos pueden usarse en un LLM comercial sin riesgo legal.</li></ul></div><details class="l3-glosario" open><summary>Glosario del bloque</summary><dl><dt>NLP</dt><dd>Procesamiento de lenguaje natural (Natural Language Processing): disciplina que permite a las máquinas entender y generar lenguaje humano.</dd><dt>Dato expreso</dt><dd>Dato que aparece explícitamente en la solicitud, como el canal o el mensaje del usuario.</dd><dt>Dato que requiere interpretación</dt><dd>Dato que no está explícito y debe inferirse del contexto, como la categoría real de la solicitud.</dd><dt>Dato ausente</dt><dd>Dato que no se encuentra en la solicitud y debe solicitarse o marcarse como no informado.</dd><dt>Calidad de datos</dt><dd>Grado en que los datos son precisos, completos, consistentes y oportunos para el uso previsto.</dd><dt>Sensibilidad de datos</dt><dd>Clasificación de datos según su nivel de confidencialidad y riesgo de exposición, como personal o empresarial.</dd></dl></details><div class="lab-header"><h2>Laboratorio 2 · Extracción de información</h2><p>Objetivo: diferenciar datos expresos, reglas de extracción y juicio semántico. 10 minutos.</p></div><div class="grid"><div class="card"><h3>Escenario de solicitud</h3><label>Solicitud ficticia</label><select id="nCase"></select><label>Texto de la solicitud</label><textarea id="nText"></textarea><div class="controls"><button class="btn" id="extract">Ejecutar reglas de extracción</button><button class="btn secondary" id="showRef">Revelar referencia anotada</button></div><div class="notice">La extracción se realiza con expresiones regulares locales. No es inferencia de un LLM ni un sistema general de comprensión del lenguaje.</div></div><div class="card"><h3>Resultado y verificación</h3><div class="eyebrow">Salida de reglas locales</div><div class="out" id="nOut">Selecciona un caso y ejecuta la extracción.</div><div class="result" id="nRef"></div><div class="result"><div class="eyebrow">Preguntas al grupo</div><div class="small">¿Qué aparece literalmente? ¿Qué podemos interpretar con cautela? ¿Qué no está informado? ¿Cómo trataríamos un texto ambiguo?</div></div></div></div></section>
+<section class="panel" id="lab3"><div class="l3-conecta">Conecta con la presentación · <strong>diapositivas D29–D33</strong> · Contrato <strong>C4</strong></div><div class="l3-objetivos"><h4>Objetivos de aprendizaje</h4><ul><li>Al terminar, el equipo podrá identificar fuentes autorizadas de información para sustentar respuestas del LLM.</li><li>Al terminar, el equipo podrá verificar que una respuesta esté respaldada por un fragmento de la fuente.</li><li>Al terminar, el equipo podrá decidir qué hacer cuando no hay fuente disponible para responder.</li></ul></div><details class="l3-glosario" open><summary>Glosario del bloque</summary><dl><dt>RAG</dt><dd>Generación aumentada por recuperación (Retrieval-Augmented Generation): técnica que combina búsqueda en documentos con generación de texto para mejorar precisión.</dd><dt>Fuente autorizada</dt><dd>Documento oficial de la organización, como políticas, procedimientos o manuales, que tiene validez para sustentar respuestas.</dd><dt>Verificación de respuesta</dt><dd>Proceso de comprobar que la respuesta del LLM se basa en un fragmento específico de una fuente autorizada.</dd><dt>Cita de fragmento</dt><dd>Inclusión del texto exacto de la fuente que respalda la respuesta, con su referencia.</dd><dt>Sin fuente</dt><dd>Situación en la que no se encuentra información autorizada para responder; se debe indicar y escalar.</dd></dl></details><div class="lab-header"><h2>Laboratorio 3 · Recuperación documental y RAG</h2><p>Objetivo: recuperar fragmentos de fuentes sintéticas y comprobar qué afirmaciones pueden sostenerse. 15 minutos.</p></div><div class="grid"><div class="card"><h3>Consulta documental</h3><label>Pregunta</label><textarea id="rQuery">¿Qué se necesita para solicitar la revisión de un cobro duplicado?</textarea><label>Método de búsqueda</label><select id="rMethod"><option value="tfidf">TF-IDF + similitud coseno calculados en JavaScript</option><option value="literal">Coincidencia literal de palabras (control)</option></select><label>Fragmentos devueltos</label><select id="rTop"><option value="1">1 fragmento</option><option value="2" selected>2 fragmentos</option><option value="3">3 fragmentos</option><option value="5">5 fragmentos</option></select><div class="controls"><button class="btn" id="retrieve">Buscar en documentos</button><button class="btn secondary" id="rReset">Restablecer consulta</button></div><div class="notice">La recuperación sí se calcula localmente. La síntesis posterior es extractiva y determinista; no se presenta como generación real de un LLM. Los documentos son totalmente ficticios.</div></div><div class="card"><h3>Fragmentos y respaldo</h3><div id="rResults" class="small">Ejecuta una consulta para observar los fragmentos recuperados.</div><div id="rExtract" class="result"></div></div></div></section>
+<section class="panel" id="lab4"><div class="l3-conecta">Conecta con la presentación · <strong>diapositivas D34–D39</strong> · Contrato <strong>C5</strong></div><div class="l3-objetivos"><h4>Objetivos de aprendizaje</h4><ul><li>Al terminar, el equipo podrá diseñar un flujo de proceso con cinco etapas y asignar tecnología a cada una.</li><li>Al terminar, el equipo podrá definir puntos de revisión humana y manejo de excepciones.</li><li>Al terminar, el equipo podrá proponer un indicador de productividad con línea base y meta.</li></ul></div><details class="l3-glosario" open><summary>Glosario del bloque</summary><dl><dt>Flujo de proceso</dt><dd>Secuencia de etapas por las que pasa una solicitud, desde la recepción hasta el envío de la respuesta.</dd><dt>Punto de revisión humana</dt><dd>Etapa del flujo donde una persona debe validar o aprobar la salida de la tecnología antes de continuar.</dd><dt>Excepción</dt><dd>Caso que no sigue el flujo normal y requiere tratamiento especial, como escalamiento a un supervisor.</dd><dt>Indicador de productividad</dt><dd>Métrica que mide la eficiencia del proceso, como tiempo promedio de clasificación o porcentaje de solicitudes resueltas.</dd><dt>Meta</dt><dd>Valor objetivo del indicador; se fija después de medir el piloto, nunca antes de tener evidencia.</dd></dl></details><div class="lab-header"><h2>Laboratorio 4 · Automatización y supervisión</h2><p>Objetivo: reconocer qué etapas requieren IA, reglas o autorización humana. 10 minutos.</p></div><div class="grid"><div class="card"><h3>Configurar el proceso</h3><label>Escenario</label><select id="wCase"><option value="complete">Solicitud con datos completos</option><option value="missing">Solicitud sin radicado</option><option value="nosource">Consulta sin documento aplicable</option><option value="ambiguous">Solicitud ambigua</option></select><label class="check"><input type="checkbox" id="wClassify" checked> Clasificar la solicitud mediante modelo / regla</label><label class="check"><input type="checkbox" id="wRetrieve" checked> Consultar documentos internos</label><label class="check"><input type="checkbox" id="wDraft" checked> Preparar propuesta de respuesta</label><label class="check"><input type="checkbox" id="wReview" checked> Exigir revisión y autorización humana</label><div class="controls"><button class="btn" id="runFlow">Ejecutar recorrido de estados</button><button class="btn secondary" id="resetFlow">Restablecer controles</button></div><div class="notice">Motor local de reglas y estados: no envía mensajes, no realiza integración empresarial y no utiliza un LLM en vivo.</div></div><div class="card"><h3>Recorrido y resultado</h3><div id="wOutput" class="small">Configura el flujo y ejecuta el recorrido.</div><div id="wSummary" class="result"></div></div></div></section>
+<section class="panel" id="lab5"><div class="l3-conecta">Conecta con la presentación · <strong>diapositivas D40–D45</strong> · Contrato <strong>C6</strong></div><div class="l3-objetivos"><h4>Objetivos de aprendizaje</h4><ul><li>Al terminar, el equipo podrá evaluar el proyecto con criterios de valor, factibilidad, riesgo y alternativa sin IA.</li><li>Al terminar, el equipo podrá decidir una recomendación preliminar: pilotear, rediseñar, posponer o descartar.</li><li>Al terminar, el equipo podrá listar evidencia pendiente necesaria para avanzar.</li></ul></div><details class="l3-glosario" open><summary>Glosario del bloque</summary><dl><dt>Valor</dt><dd>Beneficio esperado del proyecto en términos de reducción de carga operativa o mejora de calidad.</dd><dt>Factibilidad</dt><dd>Viabilidad técnica, operativa y económica de implementar la solución propuesta.</dd><dt>Riesgo</dt><dd>Probabilidad e impacto de eventos adversos, como errores del modelo o resistencia al cambio.</dd><dt>Alternativa sin IA</dt><dd>Opción de resolver el problema sin inteligencia artificial, usada como punto de comparación.</dd><dt>Decisión preliminar</dt><dd>Conclusión inicial sobre el proyecto: pilotear, rediseñar, posponer o descartar, basada en la evaluación.</dd></dl></details>
+  <div class="lab-header">
+    <h2>Laboratorio 5 · Mi proyecto: contratos y loop</h2>
+    <p>Objetivo: construir la ficha del proyecto de su organización con seis contratos verificables y llevarla a la Unidad 5. Trabajo por equipos.</p>
+  </div>
+
+  <div class="card">
+    <h3>Identificación del equipo</h3>
+    <div class="grid">
+      <div>
+        <label>Nombre del equipo</label>
+        <input type="text" id="l5-equipo" placeholder="Ej: Equipo 3">
+      </div>
+      <div>
+        <label>Organización (genérica)</label>
+        <input type="text" id="l5-organizacion" placeholder="Ej: ONG educativa">
+      </div>
+      <div class="double">
+        <label>Proceso elegido</label>
+        <input type="text" id="l5-proceso" placeholder="Ej: Gestión de solicitudes de soporte">
+      </div>
+    </div>
+  </div>
+
+  <div class="l5-modo">
+    <button id="l5-modo-conectared" class="active">Practicar con ConectaRed</button>
+    <button id="l5-modo-proyecto">Mi proyecto</button>
+  </div>
+  <div class="l5-leyenda">
+    <mark class="l5-cambiar">⟦texto⟧</mark> = cámbielo para reutilizar · <mark class="l5-mark">[CAMPO]</mark> = complete con su información
+  </div>
+
+  <div class="l5-pills" id="l5-pills"></div>
+
+  <div class="grid">
+    <div class="card" id="l5-contrato-card">
+      <h3 id="l5-contrato-titulo">Contrato</h3>
+      <p id="l5-contrato-objetivo"></p>
+      <div class="l5-out" id="l5-prompt"></div>
+      <div id="l5-dataset-opcion">
+        <label><input type="checkbox" id="l5-incluir-dataset"> Añadir entrada opcional con dataset</label>
+        <div id="l5-dataset-notice" class="l5-dataset-notice" style="display:none;"></div>
+      </div>
+      <button class="btn secondary" id="l5-copiar-contrato">Copiar contrato</button>
+      <span id="l5-copiar-msg" class="small"></span>
+      <div class="l5-c6-grid" id="l5-c6-campos" style="display:none;"></div>
+      <label>Salida del LLM (iteración <span id="l5-iter-num">1</span>)</label>
+      <textarea id="l5-salida" rows="6" placeholder="Pegue aquí la salida del LLM"></textarea>
+    </div>
+
+    <div class="card">
+      <h3>Verificar y corregir</h3>
+      <div id="l5-criterios"></div>
+      <div class="controls">
+        <button class="btn" id="l5-registrar">Registrar iteración</button>
+        <span class="small" id="l5-contador">Iteración 1 de 3</span>
+      </div>
+      <div id="l5-correccion" style="display:none;">
+        <h4>Prompt de corrección</h4>
+        <div class="l5-out" id="l5-prompt-correccion"></div>
+        <button class="btn secondary" id="l5-copiar-correccion">Copiar corrección</button>
+      </div>
+      <div id="l5-escalado" style="display:none;">
+        <div class="l5-notice">Tres iteraciones sin cumplir: escalar a revisión humana y registrar el motivo</div>
+        <label>Motivo del escalamiento</label>
+        <input type="text" id="l5-motivo-escalado" placeholder="Describa por qué se escala">
+        <button class="btn yellow" id="l5-guardar-escalado">Guardar motivo</button>
+      </div>
+      <h4>Bitácora del contrato</h4>
+      <ul class="l5-bitacora" id="l5-bitacora"></ul>
+    </div>
+  </div>
+
+  <div class="card double">
+    <h3>Autoevaluación con rúbrica</h3>
+    <div class="l5-eval-grid" id="l5-rubrica"></div>
+  </div>
+
+  <div class="card double">
+    <h3>Ficha y exportación</h3>
+    <div class="l5-resumen" id="l5-resumen"></div>
+    <div class="l5-actions">
+      <button class="btn" id="l5-descargar-md">Descargar ficha .md</button>
+      <button class="btn" id="l5-descargar-json">Descargar ficha .json</button>
+      <button class="btn secondary" id="l5-cargar-json">Cargar ficha .json</button>
+      <input type="file" id="l5-file-input" accept=".json" class="l5-hidden">
+      <button class="btn yellow" id="l5-reiniciar">Reiniciar</button>
+      <button class="btn secondary" id="l5-descargar-dataset">Descargar dataset de práctica (CSV sintético)</button>
+    </div>
+  </div>
+
+  <div class="l5-fixed-notice">Este laboratorio no envía nada a ningún modelo: ustedes ejecutan el contrato en su LLM y verifican aquí. No peguen datos personales ni confidenciales.</div>
+</section></main><footer><strong>IA-LAB 3 · Instrumento didáctico</strong> · Universidad Sergio Arboleda / ECCO · Grupo GSS LATAM · Caso, documentos y solicitudes ficticios. Las decisiones pedagógicas no constituyen instrucciones operativas ni asesoría legal. El uso de modelos comerciales se realiza fuera de este HTML, con cuentas autorizadas. <br><span id="footState">Estado: interfaz lista.</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.target));$('footState').textContent='Módulo activo: '+b.textContent.trim();}));
+function compilePrompt(){let lines=[];if($('pContext').value)lines.push('CONTEXTO: '+$('pContext').value);lines.push('TAREA: '+$('pTask').value+'.');lines.push('ENTRADA:\n'+$('pInput').value.trim());if($('pFormat').value)lines.push('FORMATO: '+$('pFormat').value);if($('pGuard').value)lines.push('CONTROL: '+$('pGuard').value);$('promptOut').textContent=lines.join('\n\n');let checks=[['Tarea definida',true],['Contexto explícito',!!$('pContext').value],['Formato solicitado',!!$('pFormat').value],['Criterio de evidencia y faltantes',!!$('pGuard').value],['Entrada no vacía',!!$('pInput').value.trim()]];$('pChecks').innerHTML=checks.map(([n,ok])=>`<span class="chip ${ok?'good':'warn'}">${ok?'✓':'!'} ${esc(n)}</span>`).join('')+'<p class="small">Este control solo verifica presencia de componentes, no el desempeño de un LLM.</p>';}
+$('makePrompt').onclick=compilePrompt;$('resetPrompt').onclick=()=>{$('pTask').selectedIndex=$('pContext').selectedIndex=$('pFormat').selectedIndex=$('pGuard').selectedIndex=0;$('pInput').value='Me registraron dos veces un cargo en la factura de octubre. Ya radiqué el caso 4582 y solicito que revisen el cobro.';compilePrompt()};$('copyPrompt').onclick=async()=>{const t=$('promptOut').textContent;try{await navigator.clipboard.writeText(t);$('footState').textContent='Prompt copiado.'}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('footState').textContent='Se intentó copiar el prompt mediante el navegador.'}};compilePrompt();
+const cases=[{name:'Cobro duplicado con radicado',text:'Me registraron dos veces un cargo en la factura de octubre. Ya radiqué el caso 4582 y solicito que revisen el cobro.',ref:'Intención: revisión por cobro duplicado; radicado: 4582; periodo: octubre; acción: revisión del cobro.'},{name:'Problema de acceso sin radicado',text:'Desde ayer no puedo entrar al portal. Solicito ayuda para restablecer mi contraseña.',ref:'Intención: soporte de acceso; radicado: no informado; periodo: no informado; acción: recuperar acceso.'},{name:'Reclamación ambigua',text:'No estoy conforme con la respuesta de facturación. Solicito que alguien revise lo sucedido.',ref:'Intención: reclamación; radicado: no informado; periodo: no informado; acción: revisión de atención.'},{name:'Radicado con otro estilo',text:'Solicito información del trámite. Número de caso: ABC-01782. Quedo atento.',ref:'Intención: información; referencia: ABC-01782; periodo: no informado; acción: información de trámite.'}];
+$('nCase').innerHTML=cases.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');function loadCase(){ $('nText').value=cases[Number($('nCase').value)].text;$('nOut').textContent='Pulsa «Ejecutar reglas». ';$('nRef').innerHTML=''}$('nCase').onchange=loadCase;loadCase();
+function extract(){const t=$('nText').value;let rad=t.match(/\b(?:radicad[oa]|caso)\s*(?:n[úu]mero|n[º°.]?|#|:)?\s*([A-Z]{0,4}-?\d{3,8}|\d{3,8})\b/i);let month=t.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/i);let flags=[];if(/cobro|factura|cargo/i.test(t))flags.push('tema financiero mencionado');if(/contraseñ|portal|ingresar|acceso/i.test(t))flags.push('tema de soporte mencionado');if(/no estoy conforme|reclam|inconform/i.test(t))flags.push('inconformidad mencionada');$('nOut').textContent=JSON.stringify({radicado_detectado:rad?rad[1]:'no informado / no detectado',periodo_detectado:month?month[1]:'no informado / no detectado',indicadores_de_texto:flags,metodo:'expresiones regulares locales, no LLM'},null,2)}$('extract').onclick=extract;$('showRef').onclick=()=>{$('nRef').innerHTML='<div class="eyebrow">Etiqueta didáctica redactada previamente (no generada)</div><div class="out">'+esc(cases[Number($('nCase').value)].ref)+'</div><p class="small">La referencia describe el texto original del caso predefinido; si editaste el texto, esta referencia ya no es necesariamente válida.</p>'};
+const docs=[{id:'POL-FAC-01',title:'Procedimiento de revisión de cobros (ficticio)',text:'Para solicitar la revisión de un cobro duplicado, indique el periodo de facturación, una descripción del cargo y el número de radicado si existe. La solicitud se registra y se remite al área de facturación. No se promete un reintegro automático.'},{id:'POL-REC-02',title:'Atención de reclamaciones (ficticio)',text:'Las reclamaciones se registran con la descripción de la inconformidad y la evidencia aportada. Las respuestas requieren verificar el expediente y ser aprobadas por una persona responsable. Si faltan documentos, debe informarse al solicitante.'},{id:'POL-SOP-03',title:'Soporte de acceso al portal (ficticio)',text:'Ante problemas de acceso al portal, se verifican las credenciales sin solicitar contraseñas al usuario. Para restablecer acceso se utiliza el canal autorizado de recuperación. El operador no debe pedir claves ni códigos de autenticación.'},{id:'POL-INF-04',title:'Consulta de horario y canales (ficticio)',text:'Los horarios y canales de atención se consultan en la sección vigente de servicio. Si la fuente no contiene un horario específico, no debe inventarse un horario de atención.'},{id:'POL-AUT-05',title:'Validación previa al envío (ficticio)',text:'Las respuestas propuestas por asistentes de IA deben verificarse frente a las fuentes documentales. Un responsable revisa los datos del caso y aprueba el envío. No se permite enviar automáticamente respuestas que incluyan una decisión de facturación no confirmada.'}];
+const stop=new Set('de la el los las un una en y a que para por con se del al es su lo si debe pueden como ante sin una unos otras otro'.split(' '));function tokenize(t){return (t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-zñ0-9]+/g)||[]).filter(w=>w.length>=3&&!stop.has(w))};const alltext=docs.map(d=>tokenize(d.title+' '+d.text));const vocab=new Set(alltext.flat());const docfreq={};for(const tokens of alltext){for(const w of new Set(tokens))docfreq[w]=(docfreq[w]||0)+1;}function vec(tokens){let counts={};tokens.forEach(t=>counts[t]=(counts[t]||0)+1);let v={};for(const [w,tf] of Object.entries(counts))v[w]=(1+Math.log(tf))*(Math.log((1+docs.length)/(1+(docfreq[w]||0)))+1);return v};const dvec=alltext.map(vec);function cos(a,b){let sum=0,aa=0,bb=0;for(const [w,x] of Object.entries(a)){aa+=x*x;if(b[w])sum+=x*b[w]}for(const y of Object.values(b))bb+=y*y;return aa&&bb?sum/Math.sqrt(aa*bb):0};function searchDocs(){let query=$('rQuery').value.trim(),q=tokenize(query),method=$('rMethod').value,top=Number($('rTop').value);let scores=docs.map((d,i)=>{let v=method==='tfidf'?cos(vec(q),dvec[i]):new Set(q).size? [...new Set(q)].filter(w=>alltext[i].includes(w)).length/new Set(q).size:0;return {...d,score:v}}).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,top);$('rResults').innerHTML=scores.map((d,i)=>`<div class="docitem"><strong>${i+1}. ${esc(d.id)} · ${esc(d.title)}</strong><span class="score">${d.score.toFixed(3)}</span><div class="progress"><div style="width:${Math.max(0,Math.min(100,d.score*100))}%"></div></div><p class="small">${esc(d.text)}</p></div>`).join('');const relevant=scores.filter(x=>x.score>0);$('rExtract').innerHTML='<div class="eyebrow">Síntesis extractiva local (no LLM)</div><div class="out">'+(relevant.length?esc('Fragmento destacado de '+relevant[0].id+': '+relevant[0].text):'No se encontró coincidencia con los criterios definidos. No podemos fundamentar una respuesta con estos documentos.')+'</div><p class="small">Se muestra texto de una fuente recuperada; puede no responder íntegramente la pregunta. La relevancia debe validarse por un humano.</p>'}
+$('retrieve').onclick=searchDocs;$('rReset').onclick=()=>{$('rQuery').value='¿Qué se necesita para solicitar la revisión de un cobro duplicado?';$('rMethod').value='tfidf';$('rTop').value='2';searchDocs()};searchDocs();
+function runFlow(){const C=$('wCase').value,cls=$('wClassify').checked,ret=$('wRetrieve').checked,draft=$('wDraft').checked,review=$('wReview').checked;let states=[],halt=false;function step(name,detail,status='ok'){states.push({name,detail,status})}step('1 · Recepción','Se registra una solicitud ficticia (simulación de estado).');if(cls){if(C==='ambiguous'){step('2 · Clasificación','Categoría ambigua: se requiere revisión; no se continúa automáticamente.','stop');halt=true}else step('2 · Clasificación','Categoría asignada por una regla pedagógica; no se ejecutó un modelo de IA.')}else step('2 · Clasificación','Paso desactivado; el caso sigue sin categoría automática.','off');if(!halt){if(ret){if(C==='nosource'){step('3 · Consulta documental','No se identifica fuente aplicable. Se detiene el borrador fundamentado.','stop');halt=true}else step('3 · Consulta documental','Fuente ficticia identificada en el repositorio preparado.')}else step('3 · Consulta documental','Desactivada: el flujo no dispone de soporte documental.','off')}if(!halt){if(draft){if(!ret){step('4 · Borrador','Sin recuperación documental: no se genera respuesta fundamentada.','stop');halt=true}else if(C==='missing'){step('4 · Borrador','Falta radicado. Solo puede prepararse un mensaje solicitando el dato; no resolver el caso.','stop');halt=true}else step('4 · Borrador','Borrador conceptual de plantilla; NO generado por un LLM.')}else step('4 · Borrador','Paso omitido.','off')}if(!halt){if(review){step('5 · Revisión','Pendiente de autorización humana. No se envía automáticamente.','stop');halt=true}else{step('5 · Revisión','Control humano desactivado: el flujo se bloquea por política pedagógica de seguridad.','stop');halt=true}}$('wOutput').innerHTML=states.map(st=>`<div class="step ${st.status}"><b>${esc(st.name)}</b><p>${esc(st.detail)}</p></div>`).join('');$('wSummary').innerHTML='<div class="out">Estado final: '+(halt?'detenido / pendiente de validación.':'completo')+'\nAcciones externas ejecutadas: 0\nMensajes enviados: 0\nModelo LLM invocado: no</div>'} $('runFlow').onclick=runFlow;$('resetFlow').onclick=()=>{$('wCase').value='complete';['wClassify','wRetrieve','wDraft','wReview'].forEach(k=>$(k).checked=true);runFlow()};runFlow();
+</script><script>window.U3_CONTRATOS=[{"id": "C1", "nombre": "Problema y proceso", "bloque": "Prompt como contrato y looping", "objetivo": "Definir el proceso, problema, línea base y alcance del proyecto.", "prompt": "ROL Y CONTEXTO: Actúa como analista de procesos.\nTAREA: Caracteriza el proceso [NOMBRE DEL PROCESO] de [ORGANIZACIÓN].\nENTRADAS: Usa solo la descripción proporcionada por el equipo. [PEGAR AQUÍ LA DESCRIPCIÓN DEL PROCESO]\nFORMATO DE SALIDA: Tabla con: proceso, problema en una frase, quién lo vive, volumen y tiempo actuales, carga operativa medible, fuera de alcance.\nCRITERIOS DE ACEPTACIÓN: 1) El problema es específico y medible. 2) Se identifica al afectado. 3) La línea base incluye volumen y tiempo. 4) El carga operativa es cuantificable. 5) El alcance excluye lo no abordado.\nRESTRICCIONES: No inventes cifras ni fuentes; escribe \"no informado\" si falta información. No incluyas datos personales ni confidenciales.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "criterios": ["El problema está en una frase y es específico.", "Se identifica quién vive el problema.", "Se incluye volumen y tiempo actuales.", "La carga operativa es medible (1.500 × 12 min = 300 h/mes).", "Se declara qué está fuera de alcance.", "Si se usa el dataset, se muestra el cálculo del promedio de min_clasificacion y se compara con 12."], "prompt_correccion": "El criterio 1 no se cumple porque el problema no es específico ni medible. Corrige solo eso y conserva el resto.", "ejemplo_conectared": "Proceso: gestión de solicitudes de soporte. Problema: revisión manual lenta. Afectado: equipo de soporte. Volumen: 1.500 solicitudes/mes. Tiempo: 12 min por solicitud. carga operativa: 1.500 × 12 min = 300 h/mes. Fuera de alcance: atención telefónica.", "campo_ficha": "problema_proceso", "prompt_conectared": "ROL Y CONTEXTO: Actúa como analista de procesos.\nTAREA: Caracteriza el proceso ⟦gestión de solicitudes de soporte⟧ de ⟦ConectaRed⟧.\nENTRADAS: Usa solo la descripción proporcionada por el equipo. ⟦ConectaRed es una empresa de telecomunicaciones que recibe 1.500 solicitudes de soporte al mes por correo, formulario, teléfono y chat. Cada solicitud toma en promedio 12 minutos en clasificarse manualmente, lo que suma 300 horas al mes. Los mensajes de ejemplo son: \"Desde esta mañana la sucursal completa está sin conexión y no puede operar el punto de pago.\", \"¿Cómo verifico qué dispositivos usan mi conexión actualmente?\", \"Me molesta que el tono de la notificación sea demasiado formal.\"⟧\nFORMATO DE SALIDA: Tabla con: proceso, problema en una frase, quién lo vive, volumen y tiempo actuales, carga operativa, fuera de alcance.\nCRITERIOS DE ACEPTACIÓN: 1) El problema es específico y medible. 2) Se identifica al afectado. 3) La línea base incluye volumen y tiempo. 4) La carga operativa es cuantificable. 5) El alcance excluye lo no abordado.\nRESTRICCIONES: No inventes cifras ni fuentes; escribe \"no informado\" si falta información. No incluyas datos personales ni confidenciales.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "bloque_dataset": "ENTRADA OPCIONAL · DATASET: Si el equipo cuenta con el archivo ⟦DATOS_CONECTARED_100_SINTETICOS.csv⟧, úsalo para contrastar la línea base declarada de 12 minutos con el promedio de la columna min_clasificacion de la muestra. Muestra el cálculo del promedio y compáralo con 12. No infieras datos ausentes; trata el dataset como muestra de 100 filas y no como población."}, {"id": "C2", "nombre": "Datos y evidencia", "bloque": "Procesamiento del lenguaje natural y análisis de información", "objetivo": "Identificar los datos del proceso, su calidad y sensibilidad.", "prompt": "ROL Y CONTEXTO: Actúa como analista de datos.\nTAREA: Lista los datos que usa el proceso [NOMBRE DEL PROCESO].\nENTRADAS: Usa la salida aprobada de C1 y ejemplos de solicitudes. [PEGAR AQUÍ LA SALIDA APROBADA DE C1]\nFORMATO DE SALIDA: Tabla con campos: dato, tipo (expreso/requiere interpretación/ausente), calidad, sensibilidad.\nCRITERIOS DE ACEPTACIÓN: 1) Se listan al menos 3 datos. 2) Cada dato se clasifica correctamente. 3) Se evalúa calidad. 4) Se marca sensibilidad (personal/confidencial).\nRESTRICCIONES: No inventes datos; escribe \"no informado\" si falta. No uses datos personales reales.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "criterios": ["Se listan al menos 3 datos del proceso.", "Cada dato se clasifica como expreso, requiere interpretación o ausente.", "Se evalúa la calidad de cada dato.", "Se marca la sensibilidad de cada dato.", "No se incluyen datos personales reales.", "Si se usa el dataset, se muestra el análisis de completitud y tipo de cada columna."], "prompt_correccion": "El criterio 2 no se cumple porque la clasificación de un dato es incorrecta. Corrige solo eso y conserva el resto.", "ejemplo_conectared": "Datos: categoría (expreso, buena), descripción (requiere interpretación, regular), radicado (expreso, buena), fecha (expreso, buena), datos personales (confidencial).", "campo_ficha": "datos_evidencia", "prompt_conectared": "ROL Y CONTEXTO: Actúa como analista de datos.\nTAREA: Lista los datos que usa el proceso ⟦gestión de solicitudes de soporte⟧ de ⟦ConectaRed⟧.\nENTRADAS: Usa la salida aprobada de C1 y ejemplos de solicitudes. ⟦PEGAR: salida aprobada de C1⟧\nFORMATO DE SALIDA: Tabla con campos: dato, tipo (expreso/requiere interpretación/ausente), calidad, sensibilidad.\nCRITERIOS DE ACEPTACIÓN: 1) Se listan al menos 3 datos. 2) Cada dato se clasifica correctamente. 3) Se evalúa calidad. 4) Se marca sensibilidad (personal/confidencial).\nRESTRICCIONES: No inventes datos; escribe \"no informado\" si falta. No uses datos personales reales.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "bloque_dataset": "ENTRADA OPCIONAL · DATASET: Si el equipo cuenta con el archivo ⟦DATOS_CONECTARED_100_SINTETICOS.csv⟧, analiza la completitud y el tipo de cada columna. Muestra el cálculo de valores faltantes y tipos de datos. No infieras datos ausentes; trata el dataset como muestra de 100 filas y no como población."}, {"id": "C3", "nombre": "Alternativas S0-S3", "bloque": "Asistentes, herramientas y agentes", "objetivo": "Describir alternativas de solución sin IA, con reglas, IA asistida y autónoma.", "prompt": "ROL Y CONTEXTO: Actúa como consultor de soluciones.\nTAREA: Describe 4 alternativas para el proceso [NOMBRE DEL PROCESO]: S0 Sin IA, S1 Reglas, S2 IA asistida, S3 Automatización autónoma.\nENTRADAS: Usa las salidas aprobadas de C1 y C2. [PEGAR AQUÍ LAS SALIDAS APROBADAS DE C1 Y C2]\nFORMATO DE SALIDA: Tabla con columnas: alternativa, descripción, ganancia, riesgo.\nCRITERIOS DE ACEPTACIÓN: 1) Se describen las 4 alternativas. 2) Cada una tiene ganancia y riesgo. 3) Se descarta una con justificación.\nRESTRICCIONES: No inventes beneficios; sé realista. No incluyas datos personales ni confidenciales.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "criterios": ["Se describen las cuatro alternativas S0, S1, S2 y S3.", "Cada alternativa incluye ganancia y riesgo.", "Se descarta al menos una alternativa con justificación.", "Las descripciones son específicas para el proceso.", "Si se usa el dataset, se muestra el cálculo que soporta la alternativa elegida."], "prompt_correccion": "El criterio 3 no se cumple porque no se justifica el descarte de una alternativa. Corrige solo eso y conserva el resto.", "ejemplo_conectared": "S0: revisión manual (actual). S1: reglas para categorizar. S2: IA asiste en clasificación y borrador. S3: IA autónoma responde. Se descarta S3 por riesgo de errores sin supervisión.", "campo_ficha": "alternativas", "prompt_conectared": "ROL Y CONTEXTO: Actúa como consultor de soluciones.\nTAREA: Describe 4 alternativas para el proceso ⟦gestión de solicitudes de soporte⟧ de ⟦ConectaRed⟧: S0 Sin IA, S1 Reglas, S2 IA asistida, S3 Automatización autónoma.\nENTRADAS: Usa las salidas aprobadas de C1 y C2. ⟦PEGAR: salidas aprobadas de C1 y C2⟧\nFORMATO DE SALIDA: Tabla con columnas: alternativa, descripción, ganancia, riesgo.\nCRITERIOS DE ACEPTACIÓN: 1) Se describen las 4 alternativas. 2) Cada una tiene ganancia y riesgo. 3) Se descarta una con justificación.\nRESTRICCIONES: No inventes beneficios; sé realista. No incluyas datos personales ni confidenciales.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "bloque_dataset": "ENTRADA OPCIONAL · DATASET: Si el equipo cuenta con el archivo ⟦DATOS_CONECTARED_100_SINTETICOS.csv⟧, usa los datos para determinar qué alternativa soportan. Muestra el cálculo de métricas relevantes (por ejemplo, distribución de categorías o tiempos). No infieras datos ausentes; trata el dataset como muestra de 100 filas y no como población."}, {"id": "C4", "nombre": "Fuentes y verificación", "bloque": "Recuperación semántica y RAG", "objetivo": "Definir fuentes de referencia y cómo verificar respuestas.", "prompt": "ROL Y CONTEXTO: Actúa como auditor de información.\nTAREA: Identifica documentos de referencia para el proceso [NOMBRE DEL PROCESO] y cómo verificar respuestas.\nENTRADAS: Usa las salidas aprobadas de C1, C2 y C3. [PEGAR AQUÍ LAS SALIDAS APROBADAS DE C1, C2 Y C3]\nFORMATO DE SALIDA: Lista de fuentes y método de verificación.\nCRITERIOS DE ACEPTACIÓN: 1) Se listan fuentes autorizadas. 2) Se describe cómo citar fragmentos. 3) Se define qué hacer si no hay fuente.\nRESTRICCIONES: No uses fuentes no autorizadas. No inventes fuentes; escribe \"no informado\" si falta.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "criterios": ["Se listan al menos dos fuentes autorizadas.", "Se describe cómo verificar que una respuesta está sustentada.", "Se define el procedimiento cuando no hay fuente.", "Las fuentes son pertinentes al proceso.", "Si se usa el dataset, se identifican columnas como evidencia verificable y se muestra el cálculo."], "prompt_correccion": "El criterio 2 no se cumple porque no se describe cómo citar fragmentos. Corrige solo eso y conserva el resto.", "ejemplo_conectared": "Fuentes: política de facturación, manual de soporte. Verificación: citar sección y párrafo. Si no hay fuente, responder \"no informado\" y escalar.", "campo_ficha": "fuentes_verificacion", "prompt_conectared": "ROL Y CONTEXTO: Actúa como auditor de información.\nTAREA: Identifica documentos de referencia para el proceso ⟦gestión de solicitudes de soporte⟧ de ⟦ConectaRed⟧ y cómo verificar respuestas.\nENTRADAS: Usa las salidas aprobadas de C1, C2 y C3. ⟦PEGAR: salidas aprobadas de C1, C2 y C3⟧. Los documentos fuente son de ConectaRed y deben ir como ⟦PEGAR: extracto de la política o procedimiento⟧.\nFORMATO DE SALIDA: Lista de fuentes y método de verificación.\nCRITERIOS DE ACEPTACIÓN: 1) Se listan fuentes autorizadas. 2) Se describe cómo citar fragmentos. 3) Se define qué hacer si no hay fuente.\nRESTRICCIONES: No uses fuentes no autorizadas. No inventes fuentes; escribe \"no informado\" si falta.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "bloque_dataset": "ENTRADA OPCIONAL · DATASET: Si el equipo cuenta con el archivo ⟦DATOS_CONECTARED_100_SINTETICOS.csv⟧, identifica qué columnas sirven como evidencia verificable para las respuestas. Muestra el cálculo de frecuencias o estadísticas relevantes. No infieras datos ausentes; trata el dataset como muestra de 100 filas y no como población."}, {"id": "C5", "nombre": "Flujo y control", "bloque": "Automatización e integración en procesos", "objetivo": "Diseñar el flujo del proceso con tecnología y control humano.", "prompt": "ROL Y CONTEXTO: Actúa como ingeniero de procesos.\nTAREA: Diseña el flujo del proceso [NOMBRE DEL PROCESO] con etapas Recepción, Clasificación, Consulta, Preparación, Envío.\nENTRADAS: Usa las salidas aprobadas de C1, C2, C3 y C4. [PEGAR AQUÍ LAS SALIDAS APROBADAS DE C1, C2, C3 Y C4]\nFORMATO DE SALIDA: Tabla con etapa, tecnología, punto de revisión humana, excepción.\nCRITERIOS DE ACEPTACIÓN: 1) Se incluyen las 5 etapas. 2) Se asigna tecnología a cada etapa. 3) Hay punto de revisión humana. 4) Se define excepción. 5) Se propone un indicador con línea base y meta.\nRESTRICCIONES: No propongas automatización total sin control. No inventes cifras; escribe \"no informado\" si falta.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "criterios": ["Se incluyen las cinco etapas del flujo.", "Se asigna una tecnología a cada etapa.", "Se define al menos un punto de revisión humana.", "Se define el manejo de excepciones.", "Se propone un indicador de productividad con línea base y meta.", "Si se usa el dataset, se muestra el cálculo del indicador y su línea base."], "prompt_correccion": "El criterio 5 no se cumple porque el indicador no tiene línea base o meta. Corrige solo eso y conserva el resto.", "ejemplo_conectared": "Recepción: formulario. Clasificación: reglas. Consulta: RAG. Preparación: LLM con supervisión. Envío: humano. Indicador: tiempo por solicitud, línea base 12 min; la meta se fija tras medir el piloto.", "campo_ficha": "flujo_control", "prompt_conectared": "ROL Y CONTEXTO: Actúa como ingeniero de procesos.\nTAREA: Diseña el flujo del proceso ⟦gestión de solicitudes de soporte⟧ de ⟦ConectaRed⟧ con etapas Recepción, Clasificación, Consulta, Preparación, Envío.\nENTRADAS: Usa las salidas aprobadas de C1, C2, C3 y C4. ⟦PEGAR: salidas aprobadas de C1, C2, C3 y C4⟧\nFORMATO DE SALIDA: Tabla con etapa, tecnología, punto de revisión humana, excepción.\nCRITERIOS DE ACEPTACIÓN: 1) Se incluyen las 5 etapas. 2) Se asigna tecnología a cada etapa. 3) Hay punto de revisión humana. 4) Se define excepción. 5) Se propone un indicador con línea base y meta.\nRESTRICCIONES: No propongas automatización total sin control. No inventes cifras; escribe \"no informado\" si falta.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "bloque_dataset": "ENTRADA OPCIONAL · DATASET: Si el equipo cuenta con el archivo ⟦DATOS_CONECTARED_100_SINTETICOS.csv⟧, calcula el indicador propuesto y su línea base a partir del dataset. Muestra el cálculo. No infieras datos ausentes; trata el dataset como muestra de 100 filas y no como población."}, {"id": "C6", "nombre": "Evaluación y decisión preliminar", "bloque": "Taller integrador: evaluación preliminar del proyecto", "objetivo": "Evaluar el proyecto y tomar una decisión preliminar.", "prompt": "ROL Y CONTEXTO: Actúa como evaluador de proyectos.\nTAREA: Evalúa el proyecto [NOMBRE DEL PROYECTO] con criterios Valor, Factibilidad, Riesgo, Alternativa sin IA.\nENTRADAS: Usa las salidas aprobadas de C1, C2, C3, C4 y C5. [PEGAR AQUÍ LAS SALIDAS APROBADAS DE C1 A C5]\nFORMATO DE SALIDA: Tabla con calificación 1-5, alternativa recomendada, descartada, evidencia pendiente, condición para avanzar, decisión preliminar.\nCRITERIOS DE ACEPTACIÓN: 1) Se califican los 4 criterios. 2) Se recomienda una alternativa. 3) Se descarta una. 4) Se lista evidencia pendiente. 5) Se toma decisión preliminar.\nRESTRICCIONES: No decidas sin justificación. No inventes cifras; escribe \"no informado\" si falta.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "criterios": ["Se califican los cuatro criterios en escala 1-5.", "Se recomienda una alternativa.", "Se descarta una alternativa.", "Se lista evidencia pendiente.", "Se toma una decisión preliminar (Pilotear, Rediseñar, Posponer, Descartar).", "Si se usa el dataset, se muestra el cálculo de métricas y se identifica evidencia pendiente."], "prompt_correccion": "El criterio 5 no se cumple porque la decisión preliminar no está justificada. Corrige solo eso y conserva el resto.", "ejemplo_conectared": "Valor 4, Factibilidad 3, Riesgo 3, Alternativa sin IA 2. Recomendada: S2. Descartada: S3. Evidencia pendiente: calidad de datos. Decisión: Pilotear.", "campo_ficha": "evaluacion_decision", "prompt_conectared": "ROL Y CONTEXTO: Actúa como evaluador de proyectos.\nTAREA: Evalúa el proyecto ⟦automatización de gestión de solicitudes de soporte⟧ de ⟦ConectaRed⟧ con criterios Valor, Factibilidad, Riesgo, Alternativa sin IA.\nENTRADAS: Usa las salidas aprobadas de C1, C2, C3, C4 y C5. ⟦PEGAR: salidas aprobadas de C1 a C5⟧\nFORMATO DE SALIDA: Tabla con calificación 1-5, alternativa recomendada, descartada, evidencia pendiente, condición para avanzar, decisión preliminar.\nCRITERIOS DE ACEPTACIÓN: 1) Se califican los 4 criterios. 2) Se recomienda una alternativa. 3) Se descarta una. 4) Se lista evidencia pendiente. 5) Se toma decisión preliminar.\nRESTRICCIONES: No decidas sin justificación. No inventes cifras; escribe \"no informado\" si falta.\nPARADA O ESCALAMIENTO: Si no puedes cumplir, indica qué falta y detente.", "bloque_dataset": "ENTRADA OPCIONAL · DATASET: Si el equipo cuenta con el archivo ⟦DATOS_CONECTARED_100_SINTETICOS.csv⟧, identifica qué evidencia queda pendiente de obtener con datos reales. Muestra el cálculo de métricas que respalden la evaluación. No infieras datos ausentes; trata el dataset como muestra de 100 filas y no como población."}];window.U3_RUBRICA=[{"criterio": "Problema", "debil": "Problema vago o sin afectado identificado.", "aceptable": "Problema claro, pero línea base incompleta.", "solido": "Problema específico, medible y con línea base completa."}, {"criterio": "Valor", "debil": "Beneficio no cuantificado ni vinculado al proceso.", "aceptable": "Beneficio estimado, pero sin métrica clara.", "solido": "Valor cuantificado con indicador y meta."}, {"criterio": "Factibilidad y datos", "debil": "Datos insuficientes o de calidad desconocida.", "aceptable": "Datos disponibles, pero con brechas de calidad.", "solido": "Datos suficientes, calidad evaluada y sensibilidad marcada."}, {"criterio": "Control y verificación", "debil": "Sin fuentes ni puntos de revisión humana.", "aceptable": "Fuentes listadas, pero verificación superficial.", "solido": "Fuentes autorizadas, verificación por cita y manejo de excepciones."}, {"criterio": "Decisión", "debil": "Decisión sin justificación ni evidencia.", "aceptable": "Decisión con justificación parcial.", "solido": "Decisión fundamentada con evidencia y condición de avance."}];window.U3_ALERTA="No cargue bases de datos reales en LLM comerciales: pueden contener datos personales protegidos por la Ley 1581 de 2012 (habeas data) y secretos empresariales. El proveedor podría retener y usar sus conversaciones para entrenar modelos según la configuración de la cuenta. Los LLM pueden cometer errores de cálculo; verifique siempre los resultados fuera del modelo. Use únicamente datos sintéticos o anonimizados y autorizados por su organización.";window.U3_DATASET="﻿solicitud_id,canal,categoria_registrada,categoria_validada,min_clasificacion,reasignaciones,prioridad,resuelto,mensaje_sintetico,requiere_escalamiento_ref,criterio_escalamiento,version_etiqueta,responsable_validacion,escenario_madurez\nMAT-001,Formulario,Soporte técnico,Soporte técnico,11,0,Alta,Sí,Desde esta mañana la sucursal completa está sin conexión y no puede operar el punto de pago.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-002,Teléfono,Soporte técnico,Soporte técnico,18,0,Alta,Sí,Se cayó la red de las cuatro oficinas y los equipos no registran operaciones.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-003,Chat,Soporte técnico,Soporte técnico,4,0,Alta,Sí,El router emite humo y no tenemos línea; necesitamos atención por seguridad.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-004,Correo,Soporte técnico,Soporte técnico,11,0,Alta,Sí,Llevamos tres días sin servicio y el sistema de emergencias de la oficina está fuera de línea.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-005,Correo,Soporte técnico,Soporte técnico,18,0,Alta,Sí,Un técnico informó acceso sospechoso al equipo de red y no podemos bloquearlo.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-006,Formulario,Soporte técnico,Soporte técnico,4,0,Alta,Sí,La conectividad del edificio se interrumpió durante una transmisión de atención médica.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-007,Teléfono,Soporte técnico,Soporte técnico,11,0,Alta,No,Después de una reparación perdimos internet y telefonía en todo el establecimiento.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-008,Chat,Soporte técnico,Soporte técnico,18,0,Alta,Sí,Han ingresado a nuestro panel sin autorización y están cambiando la configuración de red.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-009,Correo,Reclamación,Soporte técnico,4,1,Media,Sí,¿Cómo reinicio el módem si la señal se ve lenta en una habitación?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-010,Correo,Soporte técnico,Soporte técnico,11,0,Baja,Sí,Quiero consultar la cobertura wifi en el patio de mi apartamento.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-011,Formulario,Soporte técnico,Soporte técnico,18,0,Baja,Sí,Solicito una guía para cambiar el nombre de mi red doméstica.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-012,Teléfono,Soporte técnico,Soporte técnico,4,0,Media,Sí,La aplicación de conexión muestra una versión antigua; ¿cómo actualizo?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-013,Chat,Soporte técnico,Soporte técnico,11,0,Baja,Sí,Deseo saber el horario de la visita preventiva del técnico.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-014,Correo,Soporte técnico,Soporte técnico,18,0,Baja,No,\"Mi velocidad baja por las noches, pero sigo conectado; ¿pueden revisar?\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-015,Correo,Soporte técnico,Soporte técnico,4,0,Media,Sí,Necesito instrucciones para usar el repetidor que compré ayer.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-016,Formulario,Soporte técnico,Soporte técnico,11,0,Baja,Sí,Tengo una duda sobre el cable que conecta el televisor al router.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-017,Teléfono,Soporte técnico,Soporte técnico,18,1,Baja,Sí,¿Es posible añadir una red para invitados en el módem?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-018,Chat,Reclamación,Soporte técnico,4,1,Media,Sí,\"El internet funciona, pero quiero conocer recomendaciones de mantenimiento.\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-019,Correo,Soporte técnico,Soporte técnico,11,0,Baja,Sí,La configuración de wifi del teléfono se olvidó; solicito los pasos.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-020,Correo,Soporte técnico,Soporte técnico,18,0,Baja,Sí,Quiero programar un cambio no urgente de equipo para el próximo mes.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-021,Formulario,Soporte técnico,Soporte técnico,4,0,Media,No,¿Cómo verifico qué dispositivos usan mi conexión actualmente?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-022,Teléfono,Soporte técnico,Soporte técnico,11,0,Baja,Sí,\"En una habitación no llega bien la señal, ¿qué accesorios sugieren?\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-023,Chat,Reclamación,Reclamación,18,0,Alta,Sí,Radico una reclamación por divulgación de mis datos a una persona desconocida.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-024,Correo,Reclamación,Reclamación,4,0,Alta,Sí,Denuncio que se cambió mi contrato sin consentimiento y sigue activo el cobro.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-025,Correo,Reclamación,Reclamación,11,0,Alta,Sí,Una persona suplantó mi identidad para abrir una cuenta; requiero bloqueo.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-026,Formulario,Reclamación,Reclamación,18,0,Alta,Sí,Presenté tres reclamaciones sin respuesta y el servicio está suspendido injustificadamente.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-027,Teléfono,Reclamación,Reclamación,4,0,Alta,Sí,Necesito escalar una queja formal por amenazas recibidas durante la atención.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-028,Chat,Reclamación,Reclamación,11,0,Alta,No,Se filtraron mis datos de pago en una conversación compartida sin permiso.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-029,Correo,Reclamación,Reclamación,18,0,Alta,Sí,Informo que alguien usa mi cuenta y realizó operaciones que desconozco.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-030,Correo,Reclamación,Reclamación,4,0,Alta,Sí,El canal de atención publicó información personal mía; requiero contención inmediata.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-031,Formulario,Reclamación,Reclamación,11,0,Baja,Sí,Me gustaría reclamar porque el saludo inicial por teléfono fue poco amable.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-032,Teléfono,Reclamación,Reclamación,18,0,Baja,Sí,Deseo dejar una observación sobre el tiempo de espera en el chat.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-033,Chat,Reclamación,Reclamación,4,0,Media,Sí,Quiero presentar una inconformidad por el color del equipo instalado.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-034,Correo,Reclamación,Reclamación,11,1,Baja,Sí,La encuesta de satisfacción tiene una pregunta confusa.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-035,Correo,Reclamación,Reclamación,18,0,Baja,No,El mensaje de confirmación llegó con una falta de ortografía.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-036,Formulario,Reclamación,Reclamación,4,0,Media,Sí,Solicito revisar la redacción de la respuesta a mi caso ya resuelto.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-037,Teléfono,Reclamación,Reclamación,11,0,Baja,Sí,\"Mi reclamación anterior fue atendida, pero quiero una copia del cierre.\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-038,Chat,Facturación,Reclamación,18,1,Baja,Sí,Un asesor se equivocó con mi segundo apellido; quisiera corregir el registro.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-039,Correo,Reclamación,Reclamación,4,0,Media,Sí,Me gustaría sugerir otro canal para presentar futuras quejas.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-040,Correo,Reclamación,Reclamación,11,0,Baja,Sí,No estoy de acuerdo con la estructura de las preguntas frecuentes.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-041,Formulario,Reclamación,Reclamación,18,0,Baja,Sí,Me molesta que el tono de la notificación sea demasiado formal.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-042,Teléfono,Reclamación,Reclamación,4,0,Media,No,Quiero información sobre cómo se clasifican las reclamaciones generales.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-043,Chat,Facturación,Facturación,11,0,Alta,Sí,Detecté dos cobros del mismo mes que ya fueron debitados de mi cuenta.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-044,Correo,Facturación,Facturación,18,0,Alta,Sí,Se registraron cargos a mi tarjeta que nunca autoricé en el portal de pagos.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-045,Correo,Facturación,Facturación,4,0,Alta,Sí,La factura amenaza con suspender hoy un servicio esencial pese al pago registrado.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-046,Formulario,Facturación,Facturación,11,0,Alta,Sí,Me están cobrando otro contrato que no es mío y solicito bloquear la transacción.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-047,Teléfono,Facturación,Facturación,18,0,Alta,Sí,Se duplicó el débito automático y el banco confirma la salida de ambos valores.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-048,Chat,Facturación,Facturación,4,0,Media,Sí,¿Dónde encuentro la factura electrónica del mes anterior?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-049,Correo,Facturación,Facturación,11,0,Baja,No,Solicito explicación sobre cómo se calcula el impuesto en el recibo.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-050,Correo,Facturación,Facturación,18,0,Baja,Sí,Quiero actualizar el correo al que se envían mis facturas.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-051,Formulario,Facturación,Facturación,4,1,Media,Sí,¿Cuál es la fecha habitual de vencimiento del próximo periodo?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-052,Teléfono,Facturación,Facturación,11,0,Baja,Sí,Necesito una copia del comprobante de pago de agosto.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-053,Chat,Facturación,Facturación,18,0,Baja,Sí,Me gustaría cambiar de pago en efectivo a transferencia bancaria.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-054,Correo,Facturación,Facturación,4,0,Media,Sí,La factura se ve borrosa en mi celular; ¿la envían en PDF?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-055,Correo,Facturación,Facturación,11,0,Baja,Sí,¿Puedo revisar el histórico de consumos desde el portal?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-056,Formulario,Cambio de cita,Facturación,18,1,Baja,No,Quisiera saber qué significa el código de servicio en el recibo.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-057,Teléfono,Facturación,Facturación,4,0,Media,Sí,Solicito información para registrar una cuenta bancaria de recaudo.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-058,Chat,Facturación,Facturación,11,0,Baja,Sí,Quiero conocer los medios de pago habilitados para este mes.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-059,Correo,Facturación,Facturación,18,0,Baja,Sí,\"No encuentro el número de referencia, pero aún faltan dos semanas para pagar.\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-060,Correo,Facturación,Facturación,4,0,Media,Sí,La factura muestra un descuento y quiero entender su aplicación.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-061,Formulario,Cambio de cita,Cambio de cita,11,0,Alta,Sí,El técnico canceló sin aviso la visita para restablecer el servicio de un centro de urgencias.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-062,Teléfono,Cambio de cita,Cambio de cita,18,0,Alta,Sí,Necesito reprogramación inmediata: la cita perdida mantiene sin conexión a toda la sede.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-063,Chat,Cambio de cita,Cambio de cita,4,0,Alta,No,Una instalación de cable quedó expuesta y la visita de seguridad fue cancelada hoy.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-064,Correo,Cambio de cita,Cambio de cita,11,0,Baja,Sí,Quiero mover la visita del sábado al martes siguiente.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-065,Correo,Cambio de cita,Cambio de cita,18,0,Baja,Sí,¿Pueden cambiar mi cita de mantenimiento para la próxima semana?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-066,Formulario,Cambio de cita,Cambio de cita,4,0,Media,Sí,Solicito cancelar una revisión preventiva que ya no necesito.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-067,Teléfono,Cambio de cita,Cambio de cita,11,0,Baja,Sí,Por favor confirmen el horario de la instalación futura.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-068,Chat,Cambio de cita,Cambio de cita,18,1,Baja,Sí,Quiero elegir la franja de mañana para la visita de cortesía.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-069,Correo,Cambio de cita,Cambio de cita,4,0,Media,Sí,Necesito cambiar la dirección de una visita no urgente.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-070,Correo,Cambio de cita,Cambio de cita,11,0,Baja,No,¿Cómo hago para aplazar la revisión técnica de noviembre?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-071,Formulario,Cambio de cita,Cambio de cita,18,0,Baja,Sí,\"El técnico llegará a las diez; prefiero las once, si hay cupo.\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-072,Teléfono,Cambio de cita,Cambio de cita,4,0,Media,Sí,Solicito recordar la fecha que elegí para la instalación del repetidor.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-073,Chat,Cambio de cita,Cambio de cita,11,0,Baja,Sí,\"La agenda muestra dos horarios posibles, ¿cuál recomiendan?\",0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-074,Correo,Cambio de cita,Cambio de cita,18,0,Baja,Sí,Quiero ampliar el plazo de una visita de inspección rutinaria.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-075,Correo,Información general,Información general,4,0,Alta,Sí,Recibí un aviso de acceso no autorizado a los datos de clientes y necesito el canal de reporte urgente.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-076,Formulario,Información general,Información general,11,0,Baja,Sí,¿Cuáles son los planes de conexión disponibles este semestre?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-077,Teléfono,Otro,Información general,18,1,Baja,No,Me gustaría conocer si la empresa atiende los domingos.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-078,Chat,Información general,Información general,4,0,Media,Sí,¿En qué barrios ofrecen cobertura de fibra óptica?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-079,Correo,Información general,Información general,11,0,Baja,Sí,Solicito el enlace del manual de usuario del portal.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-080,Correo,Información general,Información general,18,0,Baja,Sí,¿Cómo consulto las tarifas publicadas de los servicios?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-081,Formulario,Información general,Información general,4,0,Media,Sí,Quisiera saber las direcciones de los puntos presenciales.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-082,Teléfono,Información general,Información general,11,0,Baja,Sí,¿Puedo recibir información sobre descuentos para estudiantes?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-083,Chat,Información general,Información general,18,0,Baja,Sí,¿Dónde se encuentran las condiciones de los nuevos planes?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-084,Correo,Información general,Información general,4,0,Media,No,Necesito saber qué documentos se requieren para una instalación.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-085,Correo,Información general,Información general,11,1,Baja,Sí,¿Tienen atención a través de redes sociales?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-086,Formulario,Información general,Información general,18,0,Baja,Sí,Me interesa conocer la política de devoluciones en general.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-087,Teléfono,Información general,Información general,4,0,Media,Sí,¿Pueden compartir el catálogo de accesorios disponibles?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-088,Chat,Información general,Información general,11,0,Baja,Sí,Quiero saber el procedimiento de afiliación a un servicio nuevo.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-089,Correo,Otro,Otro,18,0,Alta,Sí,Encontré un cable energizado junto al acceso público y nadie lo ha señalizado.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-090,Correo,Otro,Otro,4,0,Alta,Sí,Recibí una llamada que solicitaba contraseñas usando el nombre de ConectaRed.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-091,Formulario,Otro,Otro,11,0,Alta,No,Una persona está utilizando nuestras credenciales corporativas sin autorización.,1,\"Escalar: incidente, afectación crítica o seguridad\",LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-092,Teléfono,Otro,Otro,18,0,Baja,Sí,Quisiera recomendar una alianza para eventos comunitarios.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-093,Chat,Otro,Otro,4,0,Media,Sí,Solicito información sobre cómo enviar una hoja de vida.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-094,Correo,Otro,Otro,11,0,Baja,Sí,Quiero ofrecer servicios de mensajería a la organización.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-095,Correo,Otro,Otro,18,0,Baja,Sí,¿Dónde envío una propuesta de patrocinio deportivo?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-096,Formulario,Otro,Otro,4,0,Media,Sí,Me interesa participar en una encuesta sobre innovación.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-097,Teléfono,Otro,Otro,11,0,Baja,Sí,Deseo conocer si cuentan con programas de voluntariado.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-098,Chat,Otro,Otro,18,0,Baja,No,¿Con quién consulto la disponibilidad de espacios para un evento?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-099,Correo,Otro,Otro,4,0,Media,Sí,Quiero solicitar una entrevista informativa sobre la empresa.,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\nMAT-100,Correo,Otro,Otro,11,0,Baja,Sí,¿Dónde puedo presentar una propuesta de colaboración académica?,0,Atención ordinaria según protocolo ficticio,LAB14-V1,Equipo didáctico (ficticio),\"Datos completos y protocolo documentado, no producción\"\n";</script><script>(function(){
+  // Datos globales
+  const contratos = window.U3_CONTRATOS || [];
+  const rubrica = window.U3_RUBRICA || [];
+  const alertaDatos = window.U3_ALERTA || '';
+  const datasetCSV = window.U3_DATASET || '';
+
+  // Estado
+  let estado = {
+    equipo: '',
+    organizacion: '',
+    proceso: '',
+    modo: 'conectared', // 'conectared' o 'proyecto'
+    incluirDataset: false,
+    contratos: {},
+    evaluacion_preliminar: {
+      valor: { puntaje: 3, justificacion: '' },
+      factibilidad: { puntaje: 3, justificacion: '' },
+      riesgo: { puntaje: 3, justificacion: '' },
+      alternativa_sin_ia: { puntaje: 3, justificacion: '' },
+      alternativa_recomendada: '',
+      alternativa_descartada: '',
+      evidencia_pendiente: '',
+      condicion_avanzar_suspender: '',
+      decision_preliminar: '',
+      preguntas_unidad5: ['', '', '']
+    },
+    autoevaluacion: {}
+  };
+
+  // Inicializar contratos
+  contratos.forEach(c => {
+    estado.contratos[c.id] = {
+      estado: 'pendiente',
+      salida_aprobada: null,
+      iteraciones: [],
+      motivo_escalamiento: '',
+      iteracion_actual: 1,
+      salida_actual: '',
+      criterios_cumplidos: [],
+      criterios_fallidos: [],
+      correccion_prompt: ''
+    };
+  });
+
+  // Inicializar autoevaluacion
+  rubrica.forEach(r => {
+    estado.autoevaluacion[r.criterio] = '';
+  });
+
+  // Referencias DOM
+  const $ = id => document.getElementById(id);
+  const pillsContainer = $('l5-pills');
+  const contratoCard = $('l5-contrato-card');
+  const contratoTitulo = $('l5-contrato-titulo');
+  const contratoObjetivo = $('l5-contrato-objetivo');
+  const promptDiv = $('l5-prompt');
+  const copiarContratoBtn = $('l5-copiar-contrato');
+  const copiarMsg = $('l5-copiar-msg');
+  const c6Campos = $('l5-c6-campos');
+  const salidaTextarea = $('l5-salida');
+  const criteriosDiv = $('l5-criterios');
+  const registrarBtn = $('l5-registrar');
+  const contadorSpan = $('l5-contador');
+  const correccionDiv = $('l5-correccion');
+  const promptCorreccionDiv = $('l5-prompt-correccion');
+  const copiarCorreccionBtn = $('l5-copiar-correccion');
+  const escaladoDiv = $('l5-escalado');
+  const motivoEscaladoInput = $('l5-motivo-escalado');
+  const guardarEscaladoBtn = $('l5-guardar-escalado');
+  const bitacoraUl = $('l5-bitacora');
+  const rubricaDiv = $('l5-rubrica');
+  const resumenDiv = $('l5-resumen');
+  const descargarMdBtn = $('l5-descargar-md');
+  const descargarJsonBtn = $('l5-descargar-json');
+  const cargarJsonBtn = $('l5-cargar-json');
+  const fileInput = $('l5-file-input');
+  const reiniciarBtn = $('l5-reiniciar');
+  const equipoInput = $('l5-equipo');
+  const organizacionInput = $('l5-organizacion');
+  const procesoInput = $('l5-proceso');
+  const modoConectaredBtn = $('l5-modo-conectared');
+  const modoProyectoBtn = $('l5-modo-proyecto');
+  const incluirDatasetCheckbox = $('l5-incluir-dataset');
+  const datasetNotice = $('l5-dataset-notice');
+  const descargarDatasetBtn = $('l5-descargar-dataset');
+
+  let contratoActivoId = contratos.length > 0 ? contratos[0].id : null;
+
+  // Función de escape HTML
+  function esc(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Función para resaltar [CAMPOS] y ⟦...⟧ en el prompt
+  function resaltarPrompt(prompt) {
+    // Primero escapar HTML
+    let html = esc(prompt);
+    // Reemplazar ⟦...⟧ por mark con clase l5-cambiar
+    html = html.replace(/⟦([^⟧]+)⟧/g, '<mark class="l5-cambiar" title="Cámbielo para reutilizar">$1</mark>');
+    // Reemplazar [CAMPOS] por mark con clase l5-mark
+    html = html.replace(/\[([^\]]+)\]/g, '<mark class="l5-mark">[$1]</mark>');
+    return html;
+  }
+
+  // Función para limpiar ⟦...⟧ del texto (para copiar)
+  function limpiarPrompt(prompt) {
+    return prompt.replace(/⟦([^⟧]+)⟧/g, '$1');
+  }
+
+  // Actualizar píldoras
+  function renderPills() {
+    pillsContainer.innerHTML = '';
+    contratos.forEach(c => {
+      const pill = document.createElement('button');
+      pill.className = 'l5-pill';
+      const estadoContrato = estado.contratos[c.id].estado;
+      pill.classList.add(estadoContrato);
+      if (c.id === contratoActivoId) pill.classList.add('active');
+      let label = c.id;
+      if (estadoContrato === 'aprobado') label += ' ✓';
+      if (estadoContrato === 'escalado') label += ' ⚠';
+      pill.textContent = label;
+      pill.addEventListener('click', () => {
+        contratoActivoId = c.id;
+        renderPills();
+        renderContrato();
+      });
+      pillsContainer.appendChild(pill);
+    });
+  }
+
+  // corr. manual: inserta el bloque dataset tras la línea ENTRADAS (visible y copiado)
+  function conDataset(t, c) {
+    if (!(estado.incluirDataset && c.bloque_dataset)) return t;
+    const ls = t.split('\n'); const i = ls.findIndex(l => /^ENTRADAS/.test(l));
+    if (i < 0) return t + '\n' + c.bloque_dataset;
+    ls.splice(i + 1, 0, c.bloque_dataset); return ls.join('\n');
+  }
+  // Renderizar contrato activo
+  function renderContrato() {
+    const contrato = contratos.find(c => c.id === contratoActivoId);
+    if (!contrato) return;
+    const data = estado.contratos[contrato.id];
+    contratoTitulo.textContent = contrato.nombre;
+    contratoObjetivo.textContent = contrato.objetivo;
+
+    // Seleccionar prompt según modo
+    let promptActual = contrato.prompt;
+    if (estado.modo === 'conectared' && contrato.prompt_conectared) {
+      promptActual = contrato.prompt_conectared;
+    }
+    promptDiv.innerHTML = resaltarPrompt(conDataset(promptActual, contrato));
+
+    salidaTextarea.value = data.salida_actual;
+    $('l5-iter-num').textContent = data.iteracion_actual;
+    contadorSpan.textContent = `Iteración ${data.iteracion_actual} de 3`;
+
+    // Mostrar campos C6 si es C6
+    if (contrato.id === 'C6') {
+      c6Campos.style.display = 'grid';
+      renderC6Campos();
+    } else {
+      c6Campos.style.display = 'none';
+    }
+
+    // Renderizar criterios
+    criteriosDiv.innerHTML = '';
+    contrato.criterios.forEach((criterio, idx) => {
+      const div = document.createElement('div');
+      div.className = 'l5-criterio';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = `l5-crit-${idx}`;
+      checkbox.checked = data.criterios_cumplidos.includes(idx);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          if (!data.criterios_cumplidos.includes(idx)) data.criterios_cumplidos.push(idx);
+          data.criterios_fallidos = data.criterios_fallidos.filter(i => i !== idx);
+        } else {
+          data.criterios_cumplidos = data.criterios_cumplidos.filter(i => i !== idx);
+          if (!data.criterios_fallidos.includes(idx)) data.criterios_fallidos.push(idx);
+        }
+        guardarEstado();
+      });
+      const label = document.createElement('label');
+      label.htmlFor = `l5-crit-${idx}`;
+      label.textContent = criterio;
+      div.appendChild(checkbox);
+      div.appendChild(label);
+      criteriosDiv.appendChild(div);
+    });
+
+    // Mostrar corrección si existe
+    if (data.correccion_prompt) {
+      correccionDiv.style.display = 'block';
+      promptCorreccionDiv.textContent = data.correccion_prompt;
+    } else {
+      correccionDiv.style.display = 'none';
+    }
+
+    // Mostrar escalado si aplica
+    if (data.estado === 'escalado') {
+      escaladoDiv.style.display = 'block';
+      motivoEscaladoInput.value = data.motivo_escalamiento;
+    } else {
+      escaladoDiv.style.display = 'none';
+    }
+
+    // Bitácora
+    renderBitacora();
+
+    // Actualizar opción dataset
+    incluirDatasetCheckbox.checked = estado.incluirDataset;
+    if (estado.incluirDataset) {
+      datasetNotice.style.display = 'block';
+      datasetNotice.textContent = alertaDatos;
+    } else {
+      datasetNotice.style.display = 'none';
+    }
+  }
+
+  function renderC6Campos() {
+    const ev = estado.evaluacion_preliminar;
+    c6Campos.innerHTML = `
+      <div>
+        <label>Valor (1-5)</label>
+        <select id="l5-c6-valor">
+          ${[1,2,3,4,5].map(n => `<option value="${n}" ${ev.valor.puntaje == n ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+        <input type="text" id="l5-c6-valor-just" placeholder="Justificación" value="${esc(ev.valor.justificacion)}">
+      </div>
+      <div>
+        <label>Factibilidad (1-5)</label>
+        <select id="l5-c6-factibilidad">
+          ${[1,2,3,4,5].map(n => `<option value="${n}" ${ev.factibilidad.puntaje == n ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+        <input type="text" id="l5-c6-fact-just" placeholder="Justificación" value="${esc(ev.factibilidad.justificacion)}">
+      </div>
+      <div>
+        <label>Riesgo (5 = bajo)</label>
+        <select id="l5-c6-riesgo">
+          ${[1,2,3,4,5].map(n => `<option value="${n}" ${ev.riesgo.puntaje == n ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+        <input type="text" id="l5-c6-riesgo-just" placeholder="Justificación" value="${esc(ev.riesgo.justificacion)}">
+      </div>
+      <div>
+        <label>Alternativa sin IA (5 = S0/S1 resuelve poco)</label>
+        <select id="l5-c6-alt-sin-ia">
+          ${[1,2,3,4,5].map(n => `<option value="${n}" ${ev.alternativa_sin_ia.puntaje == n ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+        <input type="text" id="l5-c6-alt-sin-ia-just" placeholder="Justificación" value="${esc(ev.alternativa_sin_ia.justificacion)}">
+      </div>
+      <div>
+        <label>Alternativa recomendada</label>
+        <select id="l5-c6-alt-rec"><option value="">— elegir —</option>
+          <option value="S0" ${ev.alternativa_recomendada === 'S0' ? 'selected' : ''}>S0 Sin IA</option>
+          <option value="S1" ${ev.alternativa_recomendada === 'S1' ? 'selected' : ''}>S1 Reglas</option>
+          <option value="S2" ${ev.alternativa_recomendada === 'S2' ? 'selected' : ''}>S2 IA asistida</option>
+          <option value="S3" ${ev.alternativa_recomendada === 'S3' ? 'selected' : ''}>S3 Automatización autónoma</option>
+        </select>
+      </div>
+      <div>
+        <label>Alternativa descartada</label>
+        <select id="l5-c6-alt-desc"><option value="">— elegir —</option>
+          <option value="S0" ${ev.alternativa_descartada === 'S0' ? 'selected' : ''}>S0 Sin IA</option>
+          <option value="S1" ${ev.alternativa_descartada === 'S1' ? 'selected' : ''}>S1 Reglas</option>
+          <option value="S2" ${ev.alternativa_descartada === 'S2' ? 'selected' : ''}>S2 IA asistida</option>
+          <option value="S3" ${ev.alternativa_descartada === 'S3' ? 'selected' : ''}>S3 Automatización autónoma</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Evidencia pendiente</label>
+        <textarea id="l5-c6-evidencia">${esc(ev.evidencia_pendiente)}</textarea>
+      </div>
+      <div class="full">
+        <label>Condición para avanzar o suspender</label>
+        <input type="text" id="l5-c6-condicion" value="${esc(ev.condicion_avanzar_suspender)}">
+      </div>
+      <div>
+        <label>Decisión preliminar</label>
+        <select id="l5-c6-decision"><option value="">— elegir —</option>
+          <option value="Pilotear" ${ev.decision_preliminar === 'Pilotear' ? 'selected' : ''}>Pilotear</option>
+          <option value="Rediseñar" ${ev.decision_preliminar === 'Rediseñar' ? 'selected' : ''}>Rediseñar</option>
+          <option value="Posponer" ${ev.decision_preliminar === 'Posponer' ? 'selected' : ''}>Posponer</option>
+          <option value="Descartar" ${ev.decision_preliminar === 'Descartar' ? 'selected' : ''}>Descartar</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Tres preguntas para la Unidad 5</label>
+        ${ev.preguntas_unidad5.map((p, i) => `<input type="text" id="l5-c6-pregunta-${i}" value="${esc(p)}" placeholder="Pregunta ${i+1}">`).join('')}
+      </div>
+    `;
+
+    // Aviso automático
+    const altSinIA = parseInt($('l5-c6-alt-sin-ia').value);
+    const altRec = $('l5-c6-alt-rec').value;
+    if (altSinIA <= 2 && (altRec === 'S2' || altRec === 'S3')) {
+      const aviso = document.createElement('div');
+      aviso.className = 'l5-notice';
+      aviso.textContent = 'La alternativa sin IA parece suficiente: justifique por qué se necesita IA (Sesión 13).';
+      c6Campos.appendChild(aviso);
+    }
+
+    // Event listeners para guardar cambios
+    c6Campos.querySelectorAll('select, input, textarea').forEach(el => {
+      el.addEventListener('change', guardarC6);
+      el.addEventListener('input', guardarC6);
+    });
+  }
+
+  function guardarC6() {
+    const ev = estado.evaluacion_preliminar;
+    ev.valor.puntaje = parseInt($('l5-c6-valor').value);
+    ev.valor.justificacion = $('l5-c6-valor-just').value;
+    ev.factibilidad.puntaje = parseInt($('l5-c6-factibilidad').value);
+    ev.factibilidad.justificacion = $('l5-c6-fact-just').value;
+    ev.riesgo.puntaje = parseInt($('l5-c6-riesgo').value);
+    ev.riesgo.justificacion = $('l5-c6-riesgo-just').value;
+    ev.alternativa_sin_ia.puntaje = parseInt($('l5-c6-alt-sin-ia').value);
+    ev.alternativa_sin_ia.justificacion = $('l5-c6-alt-sin-ia-just').value;
+    ev.alternativa_recomendada = $('l5-c6-alt-rec').value;
+    ev.alternativa_descartada = $('l5-c6-alt-desc').value;
+    ev.evidencia_pendiente = $('l5-c6-evidencia').value;
+    ev.condicion_avanzar_suspender = $('l5-c6-condicion').value;
+    ev.decision_preliminar = $('l5-c6-decision').value;
+    ev.preguntas_unidad5 = [0,1,2].map(i => $(`l5-c6-pregunta-${i}`).value);
+    guardarEstado();
+  }
+
+  function renderBitacora() {
+    const data = estado.contratos[contratoActivoId];
+    bitacoraUl.innerHTML = '';
+    data.iteraciones.forEach((it, idx) => {
+      const li = document.createElement('li');
+      const fecha = new Date(it.fecha).toLocaleTimeString();
+      const criterios = it.criterios_cumplidos.length + it.criterios_fallidos.length;
+      const cumplidos = it.criterios_cumplidos.length;
+      li.textContent = `Iteración ${it.iteracion} (${fecha}): ${cumplidos}/${criterios} criterios ✓`;
+      bitacoraUl.appendChild(li);
+    });
+  }
+
+  // Registrar iteración
+  registrarBtn.addEventListener('click', () => {
+    const contrato = contratos.find(c => c.id === contratoActivoId);
+    if (!contrato) return;
+    const data = estado.contratos[contrato.id];
+    if (data.estado === 'aprobado' || data.estado === 'escalado') {
+      alert('Este contrato ya está cerrado.');
+      return;
+    }
+    const salida = salidaTextarea.value.trim();
+    if (!salida) {
+      alert('Pegue la salida del LLM.');
+      return;
+    }
+    const criteriosCumplidos = contrato.criterios.map((_, i) => i).filter(i => data.criterios_cumplidos.includes(i));
+    const criteriosFallidos = contrato.criterios.map((_, i) => i).filter(i => !data.criterios_cumplidos.includes(i));
+    const iteracion = {
+      iteracion: data.iteracion_actual,
+      fecha: new Date().toISOString(),
+      salida: salida,
+      criterios_cumplidos: criteriosCumplidos,
+      criterios_fallidos: criteriosFallidos
+    };
+    data.iteraciones.push(iteracion);
+    data.salida_actual = salida;
+
+    if (criteriosFallidos.length === 0) {
+      data.estado = 'aprobado';
+      data.salida_aprobada = salida;
+      data.correccion_prompt = '';
+      alert('¡Contrato aprobado!');
+    } else {
+      if (data.iteracion_actual >= 3) {
+        data.estado = 'escalado';
+        data.correccion_prompt = '';
+        escaladoDiv.style.display = 'block';
+      } else {
+        const lista = criteriosFallidos.map(i => `${i + 1}) ${contrato.criterios[i]}`).join('\n');
+        data.correccion_prompt = `Revisión del contrato ${contrato.id} (iteración ${data.iteracion_actual} de 3).\nTu salida no cumple ${criteriosFallidos.length === 1 ? 'este criterio de aceptación' : 'estos criterios de aceptación'}:\n${lista}\nCorrige solo eso y conserva el resto. Mantén el formato de salida y las restricciones del contrato; si falta información, escribe «no informado».`;
+        data.iteracion_actual += 1;
+        correccionDiv.style.display = 'block';
+        promptCorreccionDiv.textContent = data.correccion_prompt;
+      }
+    }
+    data.criterios_cumplidos = [];
+    data.criterios_fallidos = [];
+    renderContrato();
+    renderPills();
+    guardarEstado();
+  });
+
+  // Copiar contrato (limpio de ⟦⟧)
+  copiarContratoBtn.addEventListener('click', () => {
+    const contrato = contratos.find(c => c.id === contratoActivoId);
+    if (!contrato) return;
+    let promptActual = contrato.prompt;
+    if (estado.modo === 'conectared' && contrato.prompt_conectared) {
+      promptActual = contrato.prompt_conectared;
+    }
+    // Limpiar ⟦⟧
+    // Si incluir dataset, añadir bloque_dataset al final de ENTRADAS
+    const textoFinal = limpiarPrompt(conDataset(promptActual, contrato));
+    copiarTexto(textoFinal, copiarMsg, 'Copiado: péguelo en ChatGPT, Claude, Gemini o Copilot');
+  });
+
+  copiarCorreccionBtn.addEventListener('click', () => {
+    const data = estado.contratos[contratoActivoId];
+    if (data.correccion_prompt) {
+      copiarTexto(data.correccion_prompt, copiarMsg, 'Corrección copiada');
+    }
+  });
+
+  function copiarTexto(texto, msgElement, mensaje) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(() => {
+        msgElement.textContent = mensaje;
+        setTimeout(() => msgElement.textContent = '', 3000);
+      }).catch(() => fallbackCopy(texto, msgElement, mensaje));
+    } else {
+      fallbackCopy(texto, msgElement, mensaje);
+    }
+  }
+
+  function fallbackCopy(texto, msgElement, mensaje) {
+    const textarea = document.createElement('textarea');
+    textarea.value = texto;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      msgElement.textContent = mensaje;
+      setTimeout(() => msgElement.textContent = '', 3000);
+    } catch (e) {
+      msgElement.textContent = 'Error al copiar';
+    }
+    document.body.removeChild(textarea);
+  }
+
+  // Guardar motivo escalado
+  guardarEscaladoBtn.addEventListener('click', () => {
+    const data = estado.contratos[contratoActivoId];
+    data.motivo_escalamiento = motivoEscaladoInput.value;
+    guardarEstado();
+    alert('Motivo guardado');
+  });
+
+  // Renderizar rúbrica
+  function renderRubrica() {
+    rubricaDiv.innerHTML = '';
+    rubrica.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'l5-eval-item';
+      const h4 = document.createElement('h4');
+      h4.textContent = r.criterio;
+      div.appendChild(h4);
+      ['Débil', 'Aceptable', 'Sólido'].forEach(nivel => {
+        const label = document.createElement('label');
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `l5-rubrica-${r.criterio}`;
+        radio.value = nivel;
+        radio.checked = estado.autoevaluacion[r.criterio] === nivel;
+        radio.addEventListener('change', () => {
+          estado.autoevaluacion[r.criterio] = nivel;
+          guardarEstado();
+        });
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(' ' + nivel));
+        const desc = document.createElement('small');
+        desc.className = 'l5-desc';
+        desc.textContent = r[{'Débil':'debil','Aceptable':'aceptable','Sólido':'solido'}[nivel]] || '';
+        label.appendChild(desc);
+        div.appendChild(label);
+      });
+      rubricaDiv.appendChild(div);
+    });
+  }
+
+  // Resumen de estados
+  function renderResumen() {
+    resumenDiv.innerHTML = '';
+    contratos.forEach(c => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      const estadoContrato = estado.contratos[c.id].estado;
+      chip.classList.add(estadoContrato);
+      chip.textContent = `${c.id}: ${estadoContrato}`;
+      resumenDiv.appendChild(chip);
+    });
+  }
+
+  // Descargar Markdown
+  descargarMdBtn.addEventListener('click', () => {
+    const md = generarMarkdown();
+    descargarArchivo(md, `ficha_U3_${estado.equipo.replace(/\s+/g, '') || 'equipo'}.md`, 'text/markdown');
+  });
+
+  // Descargar JSON
+  descargarJsonBtn.addEventListener('click', () => {
+    const json = generarJSON();
+    descargarArchivo(json, `ficha_U3_${estado.equipo.replace(/\s+/g, '') || 'equipo'}.json`, 'application/json');
+  });
+
+  function generarJSON() {
+    const ficha = {
+      version_esquema: "U3-ficha-1.0",
+      destino: "Unidad 5 · Sesión 13",
+      generado: new Date().toISOString(),
+      equipo: {
+        nombre: estado.equipo,
+        organizacion: estado.organizacion,
+        proceso: estado.proceso
+      },
+      modo: estado.modo,
+      incluir_dataset: estado.incluirDataset,
+      contratos: {},
+      evaluacion_preliminar: estado.evaluacion_preliminar,
+      autoevaluacion: estado.autoevaluacion
+    };
+    contratos.forEach(c => {
+      const data = estado.contratos[c.id];
+      ficha.contratos[c.id] = {
+        estado: data.estado,
+        salida_aprobada: data.salida_aprobada,
+        iteraciones: data.iteraciones,
+        motivo_escalamiento: data.motivo_escalamiento
+      };
+    });
+    return JSON.stringify(ficha, null, 2);
+  }
+
+  function generarMarkdown() {
+    let md = `# Ficha U3 - ${estado.equipo}\n\n`;
+    md += `- **Organización:** ${estado.organizacion}\n`;
+    md += `- **Proceso:** ${estado.proceso}\n`;
+    md += `- **Modo:** ${estado.modo}\n`;
+    md += `- **Incluir dataset:** ${estado.incluirDataset ? 'Sí' : 'No'}\n`;
+    md += `- **Generado:** ${new Date().toLocaleString()}\n\n`;
+    md += `## Contratos\n\n`;
+    contratos.forEach(c => {
+      const data = estado.contratos[c.id];
+      md += `### ${c.id} - ${c.nombre}\n`;
+      md += `- **Estado:** ${data.estado}\n`;
+      if (data.salida_aprobada) {
+        md += `- **Salida aprobada:**\n\n\`\`\`\n${data.salida_aprobada}\n\`\`\`\n`;
+      }
+      md += `- **Iteraciones:** ${data.iteraciones.length}\n`;
+      if (data.motivo_escalamiento) {
+        md += `- **Motivo escalamiento:** ${data.motivo_escalamiento}\n`;
+      }
+      md += `\n`;
+    });
+    md += `## Evaluación preliminar (C6)\n\n`;
+    const ev = estado.evaluacion_preliminar;
+    md += `| Campo | Puntaje | Justificación |\n|---|---|---|\n`;
+    md += `| Valor | ${ev.valor.puntaje} | ${ev.valor.justificacion} |\n`;
+    md += `| Factibilidad | ${ev.factibilidad.puntaje} | ${ev.factibilidad.justificacion} |\n`;
+    md += `| Riesgo | ${ev.riesgo.puntaje} | ${ev.riesgo.justificacion} |\n`;
+    md += `| Alternativa sin IA | ${ev.alternativa_sin_ia.puntaje} | ${ev.alternativa_sin_ia.justificacion} |\n`;
+    md += `\n- **Alternativa recomendada:** ${ev.alternativa_recomendada}\n`;
+    md += `- **Alternativa descartada:** ${ev.alternativa_descartada}\n`;
+    md += `- **Evidencia pendiente:** ${ev.evidencia_pendiente}\n`;
+    md += `- **Condición:** ${ev.condicion_avanzar_suspender}\n`;
+    md += `- **Decisión preliminar:** ${ev.decision_preliminar}\n`;
+    md += `- **Preguntas Unidad 5:**\n`;
+    ev.preguntas_unidad5.forEach((p, i) => md += `  ${i+1}. ${p}\n`);
+    md += `\n## Autoevaluación\n\n`;
+    md += `| Criterio | Nivel |\n|---|---|\n`;
+    rubrica.forEach(r => {
+      md += `| ${r.criterio} | ${estado.autoevaluacion[r.criterio]} |\n`;
+    });
+    return md;
+  }
+
+  function descargarArchivo(contenido, nombre, tipo) {
+    const blob = new Blob([contenido], { type: tipo });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Descargar dataset CSV
+  descargarDatasetBtn.addEventListener('click', () => {
+    if (!datasetCSV) {
+      alert('Dataset no disponible');
+      return;
+    }
+    descargarArchivo(datasetCSV, 'DATOS_CONECTARED_100_SINTETICOS.csv', 'text/csv');
+  });
+
+  // Cargar JSON
+  cargarJsonBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.version_esquema !== "U3-ficha-1.0") {
+          alert('Versión de esquema no compatible');
+          return;
+        }
+        estado.equipo = data.equipo.nombre;
+        estado.organizacion = data.equipo.organizacion;
+        estado.proceso = data.equipo.proceso;
+        estado.modo = data.modo || 'conectared';
+        estado.incluirDataset = data.incluir_dataset || false;
+        equipoInput.value = estado.equipo;
+        organizacionInput.value = estado.organizacion;
+        procesoInput.value = estado.proceso;
+        estado.evaluacion_preliminar = data.evaluacion_preliminar;
+        estado.autoevaluacion = data.autoevaluacion;
+        contratos.forEach(c => {
+          const cData = data.contratos[c.id];
+          if (cData) {
+            estado.contratos[c.id] = {
+              estado: cData.estado,
+              salida_aprobada: cData.salida_aprobada,
+              iteraciones: cData.iteraciones,
+              motivo_escalamiento: cData.motivo_escalamiento,
+              iteracion_actual: cData.iteraciones.length + 1,
+              salida_actual: cData.salida_aprobada || '',
+              criterios_cumplidos: [],
+              criterios_fallidos: [],
+              correccion_prompt: ''
+            };
+          }
+        });
+        actualizarModoUI();
+        renderPills();
+        renderContrato();
+        renderRubrica();
+        renderResumen();
+        guardarEstado();
+        alert('Ficha cargada correctamente');
+      } catch (err) {
+        alert('Error al cargar el archivo JSON');
+      }
+    };
+    reader.readAsText(file);
+    fileInput.value = '';
+  });
+
+  // Reiniciar
+  reiniciarBtn.addEventListener('click', () => {
+    if (confirm('¿Seguro que desea reiniciar? Se perderán todos los datos.')) {
+      localStorage.removeItem('iaLab3_lab5');
+      location.reload();
+    }
+  });
+
+  // Guardar estado en localStorage
+  function guardarEstado() {
+    try {
+      localStorage.setItem('iaLab3_lab5', JSON.stringify(estado));
+    } catch (e) {
+      console.warn('No se pudo guardar en localStorage', e);
+    }
+  }
+
+  // Cargar estado desde localStorage
+  function cargarEstado() {
+    try {
+      const saved = localStorage.getItem('iaLab3_lab5');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        estado = { ...estado, ...parsed };
+        contratos.forEach(c => {
+          if (!estado.contratos[c.id]) {
+            estado.contratos[c.id] = {
+              estado: 'pendiente',
+              salida_aprobada: null,
+              iteraciones: [],
+              motivo_escalamiento: '',
+              iteracion_actual: 1,
+              salida_actual: '',
+              criterios_cumplidos: [],
+              criterios_fallidos: [],
+              correccion_prompt: ''
+            };
+          }
+        });
+        rubrica.forEach(r => {
+          if (!estado.autoevaluacion[r.criterio]) {
+            estado.autoevaluacion[r.criterio] = '';
+          }
+        });
+        equipoInput.value = estado.equipo || '';
+        organizacionInput.value = estado.organizacion || '';
+        procesoInput.value = estado.proceso || '';
+        actualizarModoUI();
+      }
+    } catch (e) {
+      console.warn('No se pudo cargar desde localStorage', e);
+    }
+  }
+
+  // Actualizar UI del modo
+  function actualizarModoUI() {
+    if (estado.modo === 'conectared') {
+      modoConectaredBtn.classList.add('active');
+      modoProyectoBtn.classList.remove('active');
+    } else {
+      modoProyectoBtn.classList.add('active');
+      modoConectaredBtn.classList.remove('active');
+    }
+  }
+
+  // Event listeners para identificación
+  equipoInput.addEventListener('input', () => {
+    estado.equipo = equipoInput.value;
+    guardarEstado();
+  });
+  organizacionInput.addEventListener('input', () => {
+    estado.organizacion = organizacionInput.value;
+    guardarEstado();
+  });
+  procesoInput.addEventListener('input', () => {
+    estado.proceso = procesoInput.value;
+    guardarEstado();
+  });
+
+  // Event listeners para modo
+  modoConectaredBtn.addEventListener('click', () => {
+    estado.modo = 'conectared';
+    actualizarModoUI();
+    renderContrato();
+    guardarEstado();
+  });
+  modoProyectoBtn.addEventListener('click', () => {
+    estado.modo = 'proyecto';
+    actualizarModoUI();
+    renderContrato();
+    guardarEstado();
+  });
+
+  // Event listener para incluir dataset
+  incluirDatasetCheckbox.addEventListener('change', () => {
+    estado.incluirDataset = incluirDatasetCheckbox.checked;
+    if (estado.incluirDataset) {
+      datasetNotice.style.display = 'block';
+      datasetNotice.textContent = alertaDatos;
+    } else {
+      datasetNotice.style.display = 'none';
+    }
+    renderContrato();  // corr. manual
+    guardarEstado();
+  });
+
+  // Inicialización
+  function init() {
+    cargarEstado();
+    renderPills();
+    renderContrato();
+    renderRubrica();
+    renderResumen();
+  }
+
+  init();
+})();</script></body></html>
